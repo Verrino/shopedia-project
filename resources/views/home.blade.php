@@ -184,7 +184,7 @@
   }
 
   @keyframes fade {
-    from {opacity: .4} 
+    from {opacity: .4}
     to {opacity: 1}
   }
 
@@ -470,9 +470,9 @@
   <!-- Navbar start -->
   <nav class="navbar">
     <div class="d-flex justify-content-start">
-      <a href="#" class="navbar-logo"><img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" style="width: 30px;" alt="">Shopedia<span>Plus</span>.</a>
+      <a href="#" class="navbar-logo"><img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" style="width: 30px;" alt="">ShopediaPlus.</a>
     </div>
-      
+
     <div class="navbar-nav">
       <a href="#home">Home</a>
       <a href="#produk">Produk</a>
@@ -489,7 +489,7 @@
     <!-- <a href="#" class="btn">Login</a> -->
   </nav>
   <!-- Navbar end -->
-  
+
   <br><br><br><br><br><br><br>
   <div class="judul">
   <center><h2>Cari <b>Kebutuhan</b> Anda Disini!</h2></center>
@@ -498,22 +498,22 @@
     <div class="slideshow-container">
       <div class="mySlides fade">
         <div class="numbertext">1 / 4</div>
-        <img src="promo1.webp" style="width:100%">
+        <img src="{{ asset('storage/1.jpg')}}" style="width:100%">
       </div>
 
       <div class="mySlides fade">
         <div class="numbertext">2 / 4</div>
-        <img src="promo2.webp" style="width:100%">
+        <img src="{{ asset('storage/2.jpg.webp')}}" style="width:100%">
       </div>
 
       <div class="mySlides fade">
         <div class="numbertext">3 / 4</div>
-        <img src="promo3.webp" style="width:100%">
+        <img src="{{ asset('storage/3.jpg.webp')}}" style="width:100%">
       </div>
 
       <div class="mySlides fade">
         <div class="numbertext">4 / 4</div>
-        <img src="promo4.webp" style="width:100%">
+        <img src="{{ asset('storage/3.jpg.webp')}}" style="width:100%">
       </div>
 
       <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
@@ -522,10 +522,10 @@
     <br>
 
     <div style="text-align:center">
-      <span class="dot" onclick="currentSlide(1)"></span> 
-      <span class="dot" onclick="currentSlide(2)"></span> 
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
       <span class="dot" onclick="currentSlide(3)"></span>
-      <span class="dot" onclick="currentSlide(4)"></span> 
+      <span class="dot" onclick="currentSlide(4)"></span>
     </div>
 
     <script>
@@ -544,15 +544,15 @@
         let i;
         let slides = document.getElementsByClassName("mySlides");
         let dots = document.getElementsByClassName("dot");
-        if (n > slides.length) {slideIndex = 1}    
+        if (n > slides.length) {slideIndex = 1}
         if (n < 1) {slideIndex = slides.length}
         for (i = 0; i < slides.length; i++) {
-          slides[i].style.display = "none";  
+          slides[i].style.display = "none";
         }
         for (i = 0; i < dots.length; i++) {
           dots[i].className = dots[i].className.replace(" active", "");
         }
-        slides[slideIndex-1].style.display = "block";  
+        slides[slideIndex-1].style.display = "block";
         dots[slideIndex-1].className += " active";
       }
 
@@ -575,7 +575,7 @@
 
       //Toggle class active
       const navbarNav = document.querySelector('.navbar-nav');
-      
+
       // when the hamburger menu is clicked
       document.querySelector('#hamburger-menu').onclick = () =>{
         navbarNav.classList.toggle('active');
@@ -599,12 +599,12 @@
 <br><br><br>
   <center><h2 class="category">Kategori</h2></center>
   <br><br>
-  
-      
+
+
     <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_5terre.jpg">
-      <img src="laptop.jpg" alt="Cinque Terre">
+      <img src="laptop.jpg" alt="">
     </a>
     <div class="desc">Laptop</div>
   </div>
@@ -613,7 +613,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_forest.jpg">
-      <img src="smartphone.jpg" alt="Forest">
+      <img src="smartphone.jpg" alt="">
     </a>
     <div class="desc">Smartphone</div>
   </div>
@@ -622,7 +622,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_lights.jpg">
-      <img src="kosmetik.jpg" alt="Northern Lights">
+      <img src="kosmetik.jpg" alt="">
     </a>
     <div class="desc">Kosmetik</div>
   </div>
@@ -631,7 +631,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_mountains.jpg">
-      <img src="rumahtangga.jpg" alt="Mountains">
+      <img src="rumahtangga.jpg" alt="">
     </a>
     <div class="desc">Rumah Tangga</div>
   </div>
@@ -639,7 +639,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_mountains.jpg">
-      <img src="elektronik.jpg" alt="Mountains">
+      <img src="elektronik.jpg" alt="">
     </a>
     <div class="desc">Elektronik</div>
   </div>
@@ -647,7 +647,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_mountains.jpg">
-      <img src="konsol.jpg" alt="Mountains">
+      <img src="konsol.jpg" alt="">
     </a>
     <div class="desc">Konsol</div>
   </div>
@@ -655,7 +655,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_mountains.jpg">
-      <img src="mainan.png" alt="Mountains">
+      <img src="mainan.png" alt="">
     </a>
     <div class="desc">Mainan</div>
   </div>
@@ -663,7 +663,7 @@
 <div class="responsive">
   <div class="gallery">
     <a target="_blank" href="img_mountains.jpg">
-      <img src="partkom.jpg" alt="Mountains">
+      <img src="partkom.jpg" alt="">
     </a>
     <div class="desc">Part Komputer</div>
   </div>
@@ -734,7 +734,7 @@
 
       <div class="credit">
         <div class="row">
-        
+
         <p><img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" style="width: 30px;" alt=""><a href="">Shopedia</a>. | &copy; 2023.</p>
         </div>
       </div>
@@ -743,4 +743,4 @@
       feather.replace();
     </script>
     <!-- Footer end -->
-</html> 
+</html>
