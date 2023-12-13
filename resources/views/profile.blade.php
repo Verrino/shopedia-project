@@ -99,6 +99,7 @@
 
 </style>
 <body>
+    <div>
     <!-- Navbar start -->
   <nav class="navbar">
     <div class="d-flex justify-content-start">
@@ -121,8 +122,11 @@
     <!-- <a href="#" class="btn">Login</a> -->
   </nav>
   <!-- Navbar end -->
+  </div>
+  <br><br><br><br>
+  <h1>Hcowin</h1>
 </body>
 <script>
       feather.replace();
-    </script>
+</script>
 </html>
