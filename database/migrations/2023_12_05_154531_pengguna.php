@@ -16,8 +16,9 @@ return new class extends Migration
             $table->string('namaPengguna');
             $table->string('emailPengguna')->unique();
             $table->string('passwordPengguna');
-            $table->string('address');
-            $table->enum('jenisKelamin' , ['L' , 'P']);
+            $table->string('alamatPengguna');
+            $table->enum('jenisKelamin', ['L', 'P']);
+            $table->string('rolePengguna');
             $table->timestamps();
         });
     }
