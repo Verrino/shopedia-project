@@ -11,13 +11,13 @@ use Illuminate\Validation\ValidationException;
 
 class RegisterController extends BaseController
 {
-    public function register(Request $request)
+    public function signUp(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'namaPengguna' => 'required',
             'emailPengguna' => 'required|email',
             'passwordPengguna' => 'required',
-            'c_password' => 'required|same:password',
+            'confirmPassword' => 'required|same:passwordPengguna',
+            'cekRobot' => 'required|accepted',
         ]);
 
         if ($validator->fails()) {

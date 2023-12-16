@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,3 +20,6 @@ Route::get('/', function () {
 });
 
 Route::get('/produk/{idProduk}' , [ProdukController::class, 'show']);
+
+Route::get('signup', [AuthController::class, 'signUp'])->name('signup');
+Route::get('login', [AuthController::class, 'index'])->name('login');
