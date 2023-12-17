@@ -16,10 +16,19 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('profile');
+    return view('home');
 });
 
-Route::get('/produk/{idProduk}' , [ProdukController::class, 'show']);
+Route::middleware('auth')->group(function () {
+    Route::get('/penjual', function () {
+        return view('home');
+    });
+    Route::get('/pembeli', function () {
+        return view('home');
+    }); 
+});
 
 Route::get('signup', [AuthController::class, 'signUp'])->name('signup');
-Route::get('login', [AuthController::class, 'index'])->name('login');
+Route::get('login', [AuthController::class, 'login'])->name('login');
+Route::post('proses-signup', [AuthController::class, 'prosesSignUp'])->name('proses-signup');
+Route::post('proses-login', [AuthController::class, 'prosesLogin'])->name('proses-login');

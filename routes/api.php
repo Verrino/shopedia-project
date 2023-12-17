@@ -18,6 +18,3 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
-
-Route::post('signup', [RegisterController::class, 'signUp'])->name('api.signup');
-Route::post('login', [RegisterController::class, 'login'])->name('api.login');

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('alamatPengguna');
             $table->enum('jenisKelamin', ['L', 'P']);
             $table->string('rolePengguna');
+            $table->rememberToken();
             $table->timestamps();
         });
     }

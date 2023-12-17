@@ -12,7 +12,7 @@
         <div class="row">
             <div class="col-4"></div>
             <div class="col-4 border rounded pb-3 pt-3 mt-5">
-                <form action="{{ route('api.signup') }}" method="post">
+                <form action="{{ route('proses-signup') }}" method="post">
                     @csrf
                     <div class="mb-3">
                         <label for="email" class="form-label">Alamat Email</label>
