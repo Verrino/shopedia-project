@@ -5,147 +5,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>@yield('title')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
-    </script>
+
+    <style>
+
+      .navbar {
+        background-color: #fff;
+        height: 70px;
+        margin: 20px;
+        border-radius: 16px;
+        padding: 0.5rem;
+      }
+
+      .navbar-brand {
+        font-weight: 500;
+        color: #009978;
+        font-size: 24px;
+        transition: 0.3s color;
+      }
+
+      .login-button {
+        background-color: #009978;
+        color: #fff;
+        font-size: 14px;
+        padding: 8px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: 0.3s background-color;
+      }
+
+      .login-button:hover {
+        background-color: #00b383;
+      }
+
+      .navbar-toggler {
+        border: none;
+        font-size: 1.25rem;
+      }
+
+      .navbar-toggler:focus, .btn-close:focus {
+        box-shadow: none;
+        outline: none;
+      }
+
+      .nav-link {
+        color: #666777;
+        font-weight: 500;
+        position: relative;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: #000;
+      }
+
+      @media (min-width: 991px) {
+        .nav-link::before {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 0;
+          height: 2px;
+          background-color: #009970;
+          visibility: hidden;
+          transition: 0.3s ease-in-out;
+        }
+
+        .nav-link:hover::before, .nav-link.active::before {
+          width: 100%;
+          visibility: visible;
+        }
+      }
+
+    </style>
 </head>
-<style>
-
-  :root{
-    --primary: #C90707;
-    --bg: #C7FBFF;
-  }
-
-  *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    outline: none;
-    border: none;
-    text-decoration: none;
-  }
-
-  body{
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--bg);
-    color: #fff;
-  }
-
-  html{
-    scroll-behavior: smooth;
-  }
-
-  /* Navbar */
-  .navbar{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.7rem 7%;
-    background-color: rgba(1, 1, 1, 0.8);
-    border-bottom: 1px solid #513c28;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-  }
-
-  .navbar .navbar-logo{
-    font-size: 2rem;
-    font-weight: 700;
-    color: #fff;
-    /* font-style: italic; */
-  }
-
-  .navbar .navbar-logo span{
-    color: var(--primary);
-  }
-
-  .navbar .navbar-nav a{
-    color: #fff;
-    display: inline-block;
-    font-size: 1.4rem;
-    margin-right: 30px;
-  }
-
-  .navbar .navbar-nav a:hover{
-    color: var(--primary);
-  }
-
-  .navbar .navbar-nav a::after{
-    content: '';
-    display: block;
-    padding-bottom: 0.5rem;
-    border-bottom: 0.1rem solid var(--primary);
-    transform: scaleX(0);
-    transition: 0.2s linear;
-  }
-
-  .navbar .navbar-nav a:hover::after{
-    transform: scaleX(0.5);
-  }
-
-  .navbar .navbar-extra a{
-    color: #fff;
-    margin: 0 0.5rem;
-  }
-
-  .navbar .navbar-extra a:hover{
-    color: var(--primary);
-  }
-
-  #hamburger-menu{
-    display: none;
-  }
-</style>
 
 <body>
-    <!-- Navbar start -->
-  <nav class="navbar">
-    <div class="d-flex justify-content-start">
-      <a href="#" class="navbar-logo"><img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" style="width: 30px;" alt="">ShopediaPlus.</a>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" alt="" width="30px">
+    <a class="navbar-brand me-auto" href="#"> ShopediaPlus</a>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Logo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-center flex-grow-1 pe-3 mt-1">
+          <li class="nav-item">
+            <a class="nav-link active mx-lg-2" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link mx-lg-2" href="#">Product</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link mx-lg-2" href="#">Cart</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle mx-lg-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Profile
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Info</a></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </li>
+          <form class="d-flex mt-2" role="search">
+            <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </ul>
+      </div>
     </div>
-
-    <div class="navbar-nav">
-      <a href="#home">Home</a>
-      <a href="#produk">Produk</a>
-      <a href="#aboutus">About Us</a>
-    </div>
-
-    <div class="navbar-extra">
-      <a href="#" id="search"> <i data-feather="search"></i> </a>
-      <a href="#" id="shopping-cart"> <i data-feather="shopping-cart"></i> </a>
-      <a href="#" id="user"> <i data-feather="user"></i> </a>
-      <a href="#" id="hamburger-menu"> <i data-feather="menu"></i> </a>
-    </div>
-
-    <!-- <a href="#" class="btn">Login</a> -->
+    <a href="#" class="login-button">Login</a>
+    <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
   </nav>
-  <!-- Navbar end -->
-  <script>
-  //Toggle class active
-      const navbarNav = document.querySelector('.navbar-nav');
+  <!-- End Navbar -->
 
-      // when the hamburger menu is clicked
-      document.querySelector('#hamburger-menu').onclick = () =>{
-        navbarNav.classList.toggle('active');
-      };
 
-      //Klik di luar sidebar untuk menghilangkan nav
-      const hamburger = document.querySelector('#hamburger-menu');
-
-      document.addEventListener('click', function(e){
-        if(!hamburger.contains(e.target) && !navbarNav.contains(e.target)){
-          navbarNav.classList.remove('active');
-        }
-      })
-    </script>
-    <script>
-      feather.replace();
-    </script>
-    <script src="./js/script.js"></script>
-</body>
-</html>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
