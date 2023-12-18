@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('profile');
+    return view('home');
 });
 
 Route::get('/produk/{idProduk}' , [ProdukController::class, 'show']);
