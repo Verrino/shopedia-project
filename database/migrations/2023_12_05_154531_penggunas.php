@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pengguna', function (Blueprint $table) {
+        Schema::create('penggunas', function (Blueprint $table) {
             $table->id('idPengguna');
             $table->string('namaPengguna');
             $table->string('emailPengguna')->unique();
-            $table->string('passwordPengguna');
+            $table->string('password');
             $table->string('alamatPengguna');
             $table->enum('jenisKelamin', ['L', 'P']);
-            $table->string('rolePengguna');
+            $table->string('rolePengguna')->default('pembeli');
             $table->rememberToken();
             $table->timestamps();
         });

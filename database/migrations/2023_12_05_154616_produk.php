@@ -23,7 +23,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('idKategori')->references('idKategori')->on('kategori');
-            $table->foreign('idPengguna')->references('idPengguna')->on('pengguna');
+            $table->foreign('idPengguna')->references('idPengguna')->on('penggunas');
         });
     }
 

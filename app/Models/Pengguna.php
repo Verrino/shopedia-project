@@ -2,49 +2,43 @@
 
 namespace App\Models;
 
-use Illuminate\Auth\Authenticatable as AuthenticatableTrait;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
 class Pengguna extends Model implements Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable, AuthenticatableTrait;
+    use HasFactory;
 
-    protected $table = 'pengguna';
+    protected $guarded = ['idPengguna'];
 
-    protected $fillable = [
-        'namaPengguna',
-        'emailPengguna',
-        'passwordPengguna',
-        'alamatPengguna',
-        'jenisKelamin',
-        'rolePengguna',
-    ];
-
-    public function getAuthIdentifier() {
-        return $this->id;
+    public function getAuthIdentifierName()
+    {
+        return 'idPengguna';
     }
 
-    public function getAuthPassword() {
-        return $this->passwordPengguna;
+    public function getAuthIdentifier()
+    {
+        return $this->idPengguna;
     }
 
-    public function getRememberToken() {
+    public function getAuthPassword()
+    {
+        return $this->password;
+    }
+
+    public function getRememberToken()
+    {
         return $this->remember_token;
     }
 
-    public function setRememberToken($value) {
+    public function setRememberToken($value)
+    {
         $this->remember_token = $value;
     }
 
-    public function getRememberTokenName() {
+    public function getRememberTokenName()
+    {
         return 'remember_token';
     }
-
-    public function getAuthIdentifierName() {
-        return 'id';
-    }
-}   
+}

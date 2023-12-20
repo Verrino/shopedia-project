@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('jumlahDibeli');  
             $table->timestamps();
 
-            $table->foreign('idPengguna')->references('idPengguna')->on('pengguna');
+            $table->foreign('idPengguna')->references('idPengguna')->on('penggunas');
             $table->foreign('idProduk')->references('idProduk')->on('produk');
             $table->foreign('idKurir')->references('idKurir')->on('kurir');
         });

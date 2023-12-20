@@ -11,7 +11,7 @@
         <div class="row">
             <div class="col-4"></div>
             <div class="col-4 border rounded pb-3 pt-3 mt-5">
-                <form action="{{ url('/proses-login') }}" method="POST">
+                <form action="{{ route('proses-login') }}" method="POST">
                     @csrf
                     <h3 class="text-center">Login</h3>
                     @if ($errors->any())
@@ -27,8 +27,8 @@
                         <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
                     </div>
                     <div class="mb-3">
-                        <label for="passwordPengguna" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="passwordPengguna" name="passwordPengguna">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password">
                     </div>
                     <div class="mb-3 form-check">
                         <input type="checkbox" class="form-check-input" id="robot">

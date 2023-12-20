@@ -21,7 +21,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" name="passwordPengguna" id="password" class="form-control">
+                        <input type="password" name="password" id="password" class="form-control">
                     </div>
                     <div class="mb-3">
                         <label for="cpassword" class="form-label">Konfirmasi Password</label>
