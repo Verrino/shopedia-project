@@ -97,7 +97,7 @@
       <div class="offcanvas-body">
         <ul class="navbar-nav justify-content-center flex-grow-1 pe-3 mt-1">
           <li class="nav-item">
-            <a class="nav-link active mx-lg-2" aria-current="page" href="#">Home</a>
+            <a class="nav-link mx-lg-2" aria-current="page" href="{{ route('home') }}">Home</a>
           </li>
           <li class="nav-item">
             <a class="nav-link mx-lg-2" href="#">Product</a>
@@ -124,8 +124,12 @@
           {{ Auth::user()->namaPengguna }}
         </a>
         <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">Info</a></li>
-          <li><a class="dropdown-item" href="#">Register Seller</a></li>
+          <li><a class="dropdown-item" href="#">Profile</a></li>
+          @if (Auth::user()->rolePengguna == 'pembeli')
+            <li><a class="dropdown-item" href="{{ route('register-seller') }}">Become a Seller</a></li>
+          @else
+            <li><a class="dropdown-item" href="#">My Store</a></li>
+          @endif
           <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
         </ul>
       </li>

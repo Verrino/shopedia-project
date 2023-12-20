@@ -42,4 +42,9 @@ Route::get('/home', function () {
 })->name('home');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/register-seller', function() {
+        return view('register-seller');
+    })->name('register-seller');
+
+    Route::post('/proses-register-seller', [PenggunaController::class, 'signSeller'])->name('proses-register-seller');
 });
