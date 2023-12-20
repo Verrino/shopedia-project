@@ -105,15 +105,6 @@
           <li class="nav-item">
             <a class="nav-link mx-lg-2" href="#">Cart</a>
           </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle mx-lg-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Profile
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Info</a></li>
-              <li><a class="dropdown-item" href="#">Logout</a></li>
-            </ul>
-          </li>
           <form class="d-flex mt-2" role="search">
             <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search">
             <button class="btn btn-outline-success" type="submit">Search</button>
@@ -121,10 +112,25 @@
         </ul>
       </div>
     </div>
-    <a href="#" class="login-button">Login</a>
-    <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    @if (!Auth::check())
+      <a href="{{ route('login') }}" class="login-button">Login</a>
+      <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    @else
+    <ul class="navbar-nav">
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle mx-lg-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          {{ Auth::user()->namaPengguna }}
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Info</a></li>
+          <li><a class="dropdown-item" href="#">Register Seller</a></li>
+          <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+    @endif
   </div>
   </nav>
   <!-- End Navbar -->

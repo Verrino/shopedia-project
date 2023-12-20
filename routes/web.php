@@ -16,20 +16,30 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/login', function () {
-    return view('login');
-})->name('login');
+Route::get('/', function () {
+    return redirect('/home');
+});
 
-Route::get('/signup', function () {
-    return view('signup');
-})->name('register');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', function () {
+        return view('login');
+    })->name('login');
+    
+    Route::get('/signup', function () {
+        return view('signup');
+    })->name('register');
+});
+
 
 Route::post('proses-login', [AuthController::class, 'prosesLogin'])->name('proses-login');
 
 Route::post('proses-signup', [AuthController::class, 'prosesSignUp'])->name('proses-signup');
 
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/home', function () {
+    return view('home');
+})->name('home');
+
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('home');
-    })->name('home');
 });
