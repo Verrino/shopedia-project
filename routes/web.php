@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,8 +16,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/login', function () {
+    return view('login');
+})->name('login');
 
-Route::get('/produk/{idProduk}' , [ProdukController::class, 'show']);
+Route::get('/signup', function () {
+    return view('signup');
+})->name('register');
+
+Route::post('proses-login', [AuthController::class, 'prosesLogin'])->name('proses-login');
+
+Route::post('proses-signup', [AuthController::class, 'prosesSignUp'])->name('proses-signup');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', function () {
+        return view('home');
+    })->name('home');
+});

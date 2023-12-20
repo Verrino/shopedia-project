@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('produk', function (Blueprint $table) {
             $table->id('idProduk');
+            $table->unsignedBigInteger('idPengguna')->index()->nullable();
             $table->string('namaProduk');
             $table->unsignedBigInteger('idKategori')->index()->nullable();
             $table->integer('hargaProduk');
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('idKategori')->references('idKategori')->on('kategori');
+            $table->foreign('idPengguna')->references('idPengguna')->on('penggunas');
         });
     }
 
