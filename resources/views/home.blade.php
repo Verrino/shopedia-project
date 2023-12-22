@@ -102,61 +102,6 @@
 
   <!-- Kategori Section -->
   <section id="kategori">
-    <!-- <div class="container position-relative">
-      <div class="row">
-        <div class="col-9">
-          <h2>Categories</h2>
-        </div>
-        <div class="container position-relative mt-3 mb-3">
-          <div class="row">
-            <div class="col-12 d-flex justify-content-start overflow-hidden">
-              <div class="card-kategori me-3 position-relative">
-                <img src="https://img.freepik.com/free-photo/phone-screen-with-abstract-marble-aesthetic_53876-145553.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
-                <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
-                  <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                    <h5>
-                      Smartphone
-                    </h5>
-                    <button>Lihat Semua</button>
-                  </div>
-                </div>
-              </div>
-              <div class="card-kategori me-3 position-relative">
-                <img src="https://img.freepik.com/premium-psd/laptop-screen-mockup-psd-desk-retro-home-office-zone_53876-109298.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
-                <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
-                  <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                    <h5>
-                      Laptop
-                    </h5>
-                    <button>Lihat Semua</button>
-                  </div>
-                </div>
-              </div>
-              <div class="card-kategori me-3 position-relative">
-                <img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
-                <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
-                  <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                    <h5>
-                      Toys
-                    </h5>
-                    <button>Lihat Semua</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#row" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#row" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-          </button>
-        </div>
-      </div>
-    </div> -->
-
     <div class="category-slider">
       <div id="carouselExampleControls" class="carousel carousel-dark" data-bs-ride="carousel">
         <div class="container position-relative">

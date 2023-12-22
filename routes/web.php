@@ -33,3 +33,7 @@ Route::middleware('auth')->group(function () {
         return view('home');
     })->name('home');
 });
+
+Route::get('/cart', function () {
+    return view('cart');
+})->name('cart');
