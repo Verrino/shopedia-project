@@ -44,3 +44,7 @@ Route::get('/detail_produk', function(){
 Route::get('/cart', function () {
     return view('cart');
 })->name('cart');
+
+Route::get('/profile', function () {
+    return view('profile');
+})->name('profile');
