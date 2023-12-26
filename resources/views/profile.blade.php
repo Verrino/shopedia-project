@@ -1,5 +1,5 @@
 @extends('layout.master')
-@section('title', 'Detail Produk')
+@section('title', 'Profil')
 <style>
 
 * {
@@ -75,17 +75,17 @@
                     <tr>
                         <td><i class="fa-solid fa-user"></i></td>
                         <th>Nama:</th>
-                        <td>Hocwin</td>
+                        <td>{{Auth()->user()->namaPengguna}}</td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-envelope"></i></td>
                         <th>Email:</th>
-                        <td>hocwin@gmail.com</td>
+                        <td>{{Auth()->user()->emailPengguna}}</td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-address-book"></i></td>
                         <th>Address:</th>
-                        <td>Jln. Rajawali</td>
+                        <td>{{Auth()->user()->alamatPengguna}}</td>
                     </tr>
                     <tr>
                         <td colspan="3">

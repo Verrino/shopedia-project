@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kategori;
 use Illuminate\Http\Request;
 use App\Models\Produk;
 
@@ -28,7 +29,37 @@ class ProdukController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if (Auth()->user()->rolePengguna == 'pembeli') {
+            return redirect('/home');
+        }
+
+        $validator = $request->validate([
+            'namaProduk' => 'required|max:255',
+            'detailProduk' => 'required',
+            'stock' => 'required',
+            'hargaProduk' => 'required',
+            'idKategori' => 'required',
+            'imageAsset' => 'required',
+        ]);
+
+        $produk = new Produk();
+        $produk->namaProduk = $request->namaProduk;
+        $produk->detailProduk = $request->detailProduk;
+        $produk->stock = $request->stock;
+        $produk->hargaProduk = $request->hargaProduk;
+        $produk->idPengguna = Auth()->user()->idPengguna;
+        $produk->idKategori = $request->idKategori;
+
+        if ($request->hasFile('imageAsset')) {
+            $file = $request->file('imageAsset');
+            $extension = $file->getClientOriginalExtension();
+            $filename = time() . '.' . $extension;
+            $file->move('storage/images/', $filename);
+            $produk->imageAsset = $filename;
+        }
+        $produk->save();
+
+        return redirect()->route('mystore');
     }
 
     /**
@@ -61,5 +92,14 @@ class ProdukController extends Controller
     public function destroy(Produk $idProduk)
     {
         //
+    }
+
+    public function addProduct()
+    {
+        if (Auth()->user()->rolePengguna == 'pembeli') {
+            return redirect('/home');
+        }
+        $categories = Kategori::all();
+        return view('addproduct', compact('categories'));
     }
 }

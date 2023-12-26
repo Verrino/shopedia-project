@@ -47,12 +47,19 @@ Route::middleware('auth')->group(function () {
     })->name('register-seller');
 
     Route::post('/proses-register-seller', [PenggunaController::class, 'signSeller'])->name('proses-register-seller');
+
+    Route::get('/cart', function () {
+        return view('cart');
+    })->name('cart');
+    
+    Route::get('/profile', function () {
+        return view('profile');
+    })->name('profile');
+    
+    Route::get('/mystore', [PenggunaController::class, 'storePage'])->name('mystore');
+
+    Route::get('/addproduct', [ProdukController::class, 'addProduct'])->name('addproduct');
+
+    Route::post('/proses-addproduct', [ProdukController::class, 'store'])->name('proses-addproduct');
 });
 
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
-
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
