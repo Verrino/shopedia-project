@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -70,10 +71,12 @@ Route::get('/produk', function(){
 Route::get('/detail_produk', function(){
     return view('produk.detail_produk');
 });
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
+// Route::get('/cart', function () {
+//     return view('cart');
+// })->name('cart');
 
 Route::get('/profile', function () {
     return view('profile');
 })->name('profile');
+
+Route::get('/cart', [CartController::class, 'showCart'])->name('cart');
