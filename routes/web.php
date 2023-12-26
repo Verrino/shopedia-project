@@ -33,3 +33,11 @@ Route::middleware('auth')->group(function () {
         return view('home');
     })->name('home');
 });
+
+Route::get('/produk', function(){
+    return view('produk.produk');
+});
+
+Route::get('/detail_produk', function(){
+    return view('produk.detail_produk');
+});
