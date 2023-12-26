@@ -10,7 +10,13 @@ class Pengguna extends Model implements Authenticatable
 {
     use HasFactory;
 
+    protected $primaryKey = 'idPengguna';
+
     protected $guarded = ['idPengguna'];
+
+    protected $fillable = [
+        'rolePengguna'
+    ];
 
     public function getAuthIdentifierName()
     {
