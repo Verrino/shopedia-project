@@ -15,7 +15,13 @@ class Pengguna extends Model implements Authenticatable
     protected $guarded = ['idPengguna'];
 
     protected $fillable = [
-        'rolePengguna'
+        'rolePengguna',
+        'namaPengguna',
+        'emailPengguna',
+        'password',
+        'remember_token',
+        'alamatPengguna',
+        'jenisKelamin',
     ];
 
     public function getAuthIdentifierName()
