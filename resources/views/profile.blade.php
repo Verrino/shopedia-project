@@ -1,132 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="./js/script.js"></script>
-</head>
+@extends('layout.master')
+@section('title', 'Detail Produk')
 <style>
 
-  :root{
-    --primary: #C90707;
-    --bg: #C7FBFF;
-  }
-
-  *{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    outline: none;
-    border: none;
-    text-decoration: none;
-  }
+}
 
-  body{
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--bg);
-    color: #fff;
-  }
-
-  html{
-    scroll-behavior: smooth;
-  }
-
-  /* Navbar */
-  .navbar{
+.container-profile {
+    background: #f2f2f2;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding: 1.7rem 7%;
-    background-color: rgba(1, 1, 1, 0.8);
-    border-bottom: 1px solid #513c28;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-  }
+    padding-top: 130px;
+    padding-bottom: 70px;
+}
 
-  .navbar .navbar-logo{
-    font-size: 2rem;
-    font-weight: 700;
-    color: #fff;
-    /* font-style: italic; */
-  }
+.profile {
+    width: 800px;
+    min-height: 400px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #222;
+    display: flex;
+    box-shadow: 15px 5px 30px rgba(0, 0, 0, 0.3);
+}
 
-  .navbar .navbar-logo span{
-    color: var(--primary);
-  }
+.content {
+    flex-basis: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #fff;
+}
 
-  .navbar .navbar-nav a{
-    color: #fff;
-    display: inline-block;
-    font-size: 1.4rem;
-    margin-right: 30px;
-  }
+.content img {
+    width: 100%;
+}
 
-  .navbar .navbar-nav a:hover{
-    color: var(--primary);
-  }
+.profile-info {
+    flex-basis: 50%;
+    background: #F0FEFF;
+    font-family: roboto;
+    padding: 25px;
+    padding-top: 70px;
+}
 
-  .navbar .navbar-nav a::after{
-    content: '';
-    display: block;
-    padding-bottom: 0.5rem;
-    border-bottom: 0.1rem solid var(--primary);
-    transform: scaleX(0);
-    transition: 0.2s linear;
-  }
 
-  .navbar .navbar-nav a:hover::after{
-    transform: scaleX(0.5);
-  }
+.profile-info td {
+    padding-top: 15px;
+    font-size: 1rem;
+}
 
-  .navbar .navbar-extra a{
-    color: #fff;
-    margin: 0 0.5rem;
-  }
-
-  .navbar .navbar-extra a:hover{
-    color: var(--primary);
-  }
-
-  #hamburger-menu{
-    display: none;
-  }
+.profile-info th {
+    padding-top: 20px;
+    font-size: 1rem;
+}
 
 </style>
-<body>
-    <div>
-    <!-- Navbar start -->
-  <nav class="navbar">
-    <div class="d-flex justify-content-start">
-      <a href="#" class="navbar-logo"><img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" style="width: 30px;" alt="">Shopedia<span>Plus</span>.</a>
+@section('content')
+    <div class="container-profile">
+        <div class="profile">
+            <div class="content">
+                <img src="https://img.freepik.com/free-vector/shopping-payment-online-process-computer-smartphone-tablet_1150-65523.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+            </div>
+            <div class="profile-info">
+                <table>
+                    <tr>
+                        <td><h2><i class="fa-solid fa-circle-user me-2"></i></h2></td>
+                        <td><h2>Profile</h2></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-user"></i></td>
+                        <th>Nama:</th>
+                        <td>Hocwin</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-envelope"></i></td>
+                        <th>Email:</th>
+                        <td>hocwin@gmail.com</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-address-book"></i></td>
+                        <th>Address:</th>
+                        <td>Jln. Rajawali</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <br>
+                            <button class="btn btn-dark btn-sm" style="width:300px;">Logout</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
     </div>
 
-    <div class="navbar-nav">
-      <a href="#home">Home</a>
-      <a href="#produk">Produk</a>
-      <a href="#aboutus">About Us</a>
-    </div>
-
-    <div class="navbar-extra">
-      <a href="#" id="search"> <i data-feather="search"></i> </a>
-      <a href="#" id="shopping-cart"> <i data-feather="shopping-cart"></i> </a>
-      <a href="#" id="user"> <i data-feather="user"></i> </a>
-      <a href="#" id="hamburger-menu"> <i data-feather="menu"></i> </a>
-    </div>
-
-    <!-- <a href="#" class="btn">Login</a> -->
-  </nav>
-  <!-- Navbar end -->
-  </div>
-  <br><br><br><br>
-  <h1>Hcowin</h1>
-</body>
-<script>
-      feather.replace();
-</script>
-</html>
+@endsection()
