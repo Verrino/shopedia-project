@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pengguna;
+use App\Models\Produk;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -71,5 +72,10 @@ class PenggunaController extends Controller
         $pengguna->update(['rolePengguna' => 'penjual']);
 
         return redirect()->route('home');
+    }
+
+    public function storePage() {
+        $products = Produk::all();
+        return view('mystore', compact('products'));
     }
 }
