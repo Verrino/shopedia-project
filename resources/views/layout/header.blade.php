@@ -125,11 +125,11 @@
           {{ Auth::user()->namaPengguna }}
         </a>
         <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">Profile</a></li>
+          <li><a class="dropdown-item" href="{{route('profile')}}">Profile</a></li>
           @if (Auth::user()->rolePengguna == 'pembeli')
             <li><a class="dropdown-item" href="{{ route('register-seller') }}">Become a Seller</a></li>
           @else
-            <li><a class="dropdown-item" href="#">My Store</a></li>
+            <li><a class="dropdown-item" href="{{route('mystore')}}">My Store</a></li>
           @endif
           <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
         </ul>
