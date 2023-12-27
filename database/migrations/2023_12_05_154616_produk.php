@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('idKategori')->index()->nullable();
             $table->integer('hargaProduk');
             $table->integer('stock');
-            $table->string('detailProduk');
+            $table->string('detailProduk', 10000);
             $table->string('imageAsset');
             $table->timestamps();
 

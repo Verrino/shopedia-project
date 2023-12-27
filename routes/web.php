@@ -16,28 +16,55 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/login', function () {
-    return view('login');
-})->name('login');
+Route::get('/', function () {
+    return redirect('/home');
+});
 
-Route::get('/signup', function () {
-    return view('signup');
-})->name('register');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', function () {
+        return view('login');
+    })->name('login');
+    
+    Route::get('/signup', function () {
+        return view('signup');
+    })->name('register');
+});
+
 
 Route::post('proses-login', [AuthController::class, 'prosesLogin'])->name('proses-login');
 
 Route::post('proses-signup', [AuthController::class, 'prosesSignUp'])->name('proses-signup');
 
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/home', function () {
+    return view('home');
+})->name('home');
+
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('home');
-    })->name('home');
+    Route::get('/register-seller', function() {
+        return view('register-seller');
+    })->name('register-seller');
+
+    Route::post('/proses-register-seller', [PenggunaController::class, 'signSeller'])->name('proses-register-seller');
+
+    Route::get('/cart', function () {
+        return view('cart');
+    })->name('cart');
+    
+    Route::get('/profile', function () {
+        return view('profile');
+    })->name('profile');
+    
+    Route::get('/mystore', [PenggunaController::class, 'storePage'])->name('mystore');
+
+    Route::get('/addproduct', [ProdukController::class, 'addProduct'])->name('addproduct');
+
+    Route::post('/proses-addproduct', [ProdukController::class, 'store'])->name('proses-addproduct');
 });
 
-Route::get('/produk', function(){
-    return view('produk.produk');
-});
 
-Route::get('/detail_produk', function(){
-    return view('produk.detail_produk');
-});
+Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
+
+
+Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');

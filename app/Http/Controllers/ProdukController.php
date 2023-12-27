@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kategori;
 use Illuminate\Http\Request;
 use App\Models\Produk;
 
@@ -10,10 +11,14 @@ class ProdukController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
+    public function index(Request $request)
+    {   
         
+        $produk = Produk::all();
+        $kategori = Kategori::all();
+        return view('produk.halaman_produk', ['produk' => $produk , 'kategori' => $kategori]);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -28,15 +33,46 @@ class ProdukController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if (Auth()->user()->rolePengguna == 'pembeli') {
+            return redirect('/home');
+        }
+
+        $validator = $request->validate([
+            'namaProduk' => 'required|max:255',
+            'detailProduk' => 'required',
+            'stock' => 'required',
+            'hargaProduk' => 'required',
+            'idKategori' => 'required',
+            'imageAsset' => 'required',
+        ]);
+
+        $produk = new Produk();
+        $produk->namaProduk = $request->namaProduk;
+        $produk->detailProduk = $request->detailProduk;
+        $produk->stock = $request->stock;
+        $produk->hargaProduk = $request->hargaProduk;
+        $produk->idPengguna = Auth()->user()->idPengguna;
+        $produk->idKategori = $request->idKategori;
+
+        if ($request->hasFile('imageAsset')) {
+            $file = $request->file('imageAsset');
+            $extension = $file->getClientOriginalExtension();
+            $filename = time() . '.' . $extension;
+            $file->move('storage/images/', $filename);
+            $produk->imageAsset = $filename;
+        }
+        $produk->save();
+
+        return redirect()->route('mystore');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Produk $idProduk)
+    public function show(String $idProduk)
     {
-        //
+        $produk = Produk::find($idProduk);
+        return view('produk.detail_produk', compact('produk'));
     }
 
     /**
@@ -61,5 +97,14 @@ class ProdukController extends Controller
     public function destroy(Produk $idProduk)
     {
         //
+    }
+
+    public function addProduct()
+    {
+        if (Auth()->user()->rolePengguna == 'pembeli') {
+            return redirect('/home');
+        }
+        $categories = Kategori::all();
+        return view('addproduct', compact('categories'));
     }
 }

@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pengguna;
+use App\Models\Produk;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PenggunaController extends Controller
 {
@@ -43,7 +46,9 @@ class PenggunaController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        Pengguna::where('idPengguna', $id)->update(['rolePengguna' => 'penjual']);
+
+        return redirect()->route('home');
     }
 
     /**
@@ -57,8 +62,20 @@ class PenggunaController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id) 
     {
         //
+    }
+
+    public function signSeller() {
+        $pengguna = Auth::user();
+        $pengguna->update(['rolePengguna' => 'penjual']);
+
+        return redirect()->route('home');
+    }
+
+    public function storePage() {
+        $products = Produk::all();
+        return view('mystore', compact('products'));
     }
 }
