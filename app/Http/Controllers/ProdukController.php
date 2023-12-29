@@ -11,10 +11,14 @@ class ProdukController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
+    public function index(Request $request)
+    {   
         
+        $produk = Produk::all();
+        $kategori = Kategori::all();
+        return view('produk.halaman_produk', ['produk' => $produk , 'kategori' => $kategori]);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -65,9 +69,10 @@ class ProdukController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Produk $idProduk)
+    public function show(String $idProduk)
     {
-        //
+        $produk = Produk::find($idProduk);
+        return view('produk.detail_produk', compact('produk'));
     }
 
     /**

@@ -80,3 +80,8 @@ Route::get('/profile', function () {
 })->name('profile');
 
 Route::get('/cart', [CartController::class, 'showCart'])->name('cart');
+
+Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
+
+
+Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');
