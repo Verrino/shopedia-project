@@ -12,9 +12,10 @@
       </div>
       <div class="col" style="padding-top: 100px">
         <h1 style=" padding-left: 100px;text-align: start">{{$produk->namaProduk}}</h1>
-            <p style="text-align: justify ; padding: 10px 100px 10px 100px">{{$produk->detailProduk}}</p>
-            <button type="submit" class="btn btn-success">Add To Cart</button>
-        </div>
+        <p style="text-align: justify ; padding: 10px 100px 10px 100px">{{$produk->detailProduk}}</p>
+        <input type="hidden" name="idProduk" id="idProduk" value="{{$produk->idProduk}}">
+        <button type="submit" class="btn btn-success">Add To Cart</button>
+      </div>
     </div>
   </div>
 </form>

@@ -10,6 +10,8 @@ class Cart extends Model
     use HasFactory;
     protected $table = 'carts';
 
+    protected $primaryKey = 'idCart';
+
     protected $fillable = [
         'namaProduk',
         'idPengguna',

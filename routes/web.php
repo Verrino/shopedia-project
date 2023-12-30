@@ -85,7 +85,7 @@ Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
 
 Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');
 
-Route::delete('cart/{cart}', [CartController::class,'destroy'])->name('cart.destroy');
+Route::delete('/cart/{cart}', [CartController::class,'destroy'])->name('cart.destroy');
 
 Route::get('/checkout', function () {
     return view('checkout');

@@ -65,7 +65,7 @@
 
                             <td>Rp {{ number_format($cart->subtotal, 2) }}</td>
                             <td>
-                                <form action="{{ route('cart.destroy', ['cart' => $cart->id])}}" method="POST">
+                                <form action="{{ url("/cart/$cart->idCart")}}" method="POST">
                                     @method('DELETE')
                                     @csrf
                                     <button type="submit" class="fa-solid fa-trash-can"></button>

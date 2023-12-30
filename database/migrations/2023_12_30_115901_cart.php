@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('carts', function (Blueprint $table) {
             $table->id('idCart');
-            $table->foreignId('idPengguna')->constrained('penggunas');
-            $table->foreignId('idProduk')->constrained('produk');
+            $table->unsignedBigInteger('idPengguna')->index()->nullable();
+            $table->unsignedBigInteger('idProduk')->index()->nullable();
             $table->string('namaProduk');
             $table->string('gambar');
             $table->decimal('hargaProduk', 10, 2);
@@ -23,9 +23,8 @@ return new class extends Migration
             $table->decimal('totalPrice', 10, 2)->default(0);
             $table->timestamps();
 
-            // Add foreign key constraints
             $table->foreign('idPengguna')->references('idPengguna')->on('penggunas');
-            $table->foreign('idProduk')->references('idProduk')->on('produks');
+            $table->foreign('idProduk')->references('idProduk')->on('produk');
         });
     }
 
