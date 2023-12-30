@@ -83,7 +83,7 @@ class ProdukSeeder extends Seeder
             ],
             ];
 
-            foreach ($produk as $key => $value){
+            foreach ($produk as $value){
                 Produk::create($value);
             }
     }

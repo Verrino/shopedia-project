@@ -2,8 +2,9 @@
 @section('title', 'Detail Produk')
 @section('content')
 
-<form action="">
+<form action="{{ route('addToCart') }}" method="post">
 @csrf
+<input type="hidden" name="product_id" value="{{ $produk->idProduk }}" />
 <div class="container text-center">
     <div class="row align-items-center">
       <div class="col">
@@ -18,5 +19,4 @@
   </div>
 </form>
 
-
-@endsection()
+@endsection

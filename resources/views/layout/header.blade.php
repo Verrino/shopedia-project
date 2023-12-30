@@ -104,7 +104,7 @@
             <a class="nav-link mx-lg-2" href="{{route('produk')}}">Product</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link mx-lg-2" href="#">Cart</a>
+            <a class="nav-link mx-lg-2" href="{{ route('cart') }}">Cart</a>
           </li>
           <form class="d-flex mt-2" role="search">
             <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search">

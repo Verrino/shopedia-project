@@ -8,5 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Cart extends Model
 {
     use HasFactory;
-    protected $table = 'cart';
+    protected $table = 'carts';
+
+    protected $fillable = [
+        'namaProduk',
+        'idPengguna',
+        'gambar',
+        'hargaProduk',
+        'jumlah',
+        'subtotal',
+        'totalPrice',
+    ];
 }

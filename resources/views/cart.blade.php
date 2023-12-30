@@ -56,13 +56,21 @@
                             <td>{{ $cart->namaProduk }}</td>
                             <td><img src="{{ asset($cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
                             <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
+
                             <td>
                                 <button class="btn btn-dark btn-sm"><i class="fas fa-minus"></i></button>
                                 <span class="mx-2">1</span>
                                 <button class="btn btn-dark btn-sm"><i class="fas fa-plus"></i></button>
                             </td>
+
                             <td>Rp {{ number_format($cart->subtotal, 2) }}</td>
-                            <td><a href="#"><i class="fa-solid fa-trash-can"></i></a></td>
+                            <td>
+                                <form action="{{ route('cart.destroy', ['cart' => $cart->id])}}" method="POST">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button type="submit" class="fa-solid fa-trash-can"></button>
+                                </form>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -100,10 +108,10 @@
                 <tbody>
                     <tr>
                         <td class="fw-bold">Total Harga</td>
-                        <td>Rp 20.000.000</td>
+                        <td>Rp {{ number_format($carts->sum('subtotal'), 2) }}</td>
                         <td>
                             <div class="btn-checkout">
-                                <button class="btn btn-dark btn-sm">Checkout</button>
+                                <a href="{{ route('checkout') }}" class="btn btn-dark btn-sm">Checkout</a>
                             </div>
                         </td>
                     </tr>
