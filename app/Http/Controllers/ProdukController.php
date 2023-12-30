@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kategori;
+use App\Models\Pengguna;
 use Illuminate\Http\Request;
 use App\Models\Produk;
 
@@ -72,7 +73,8 @@ class ProdukController extends Controller
     public function show(String $idProduk)
     {
         $produk = Produk::find($idProduk);
-        return view('produk.detail_produk', compact('produk'));
+        $penjual = Pengguna::find($produk->idPengguna);
+        return view('produk.detail_produk', compact('produk', 'penjual'));
     }
 
     /**

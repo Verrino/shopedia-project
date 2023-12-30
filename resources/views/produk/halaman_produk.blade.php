@@ -1,53 +1,34 @@
 @extends('layout.master')
 @section('title' , 'Halaman Produk')
 
-@section('content')
 <style>
-    .produk{
-        display: block;
+    .produk {
+        text-decoration: none;
+    }
+
+    .hidden {
+        display: none;
     }
 </style>
-<script>
-    function filterProducts() {
-        const categorySelect = document.getElementById('idKategori');
-        const selectedCategory = categorySelect.value;
-        const produks = document.querySelectorAll('.produk');
-
-        produks.forEach(produk => {
-          const produkKategori = produk.getAttribute('value');
-          if (selectedCategory === '0' || selectedCategory == produkKategori) {
-            produk.style.display = 'none';
-          } else if(selectedCategory == '1'){
-            produk.style.display == 'none';
-          }
-        });
-      }
-      document.getElementById('idKategori').addEventListener('change', filterProducts);
-      
-</script>
+@section('content')
 
 <div class="container" style="padding-top: 100pt">
     <div class="row">
     </div>
     <div class="row">
         <div class="col-4">
-            
-            <select id="idKategori" class="form-select" >
+            <select id="kategoriSelect" class="form-select" onchange="filterProducts()">
                 <option selected value="0">Semua Barang</option>
                 @foreach ($kategori as $category)
                 <option value="{{$category->idKategori}}">{{$category->namaKategori}}</option>
                 @endforeach
-              </select>
-              
-              
-
+            </select>
         </div>
     </div>
     <div class="row" style="padding-top: 20pt">
-        
         @foreach ($produk as $item)
         <div class="col-10 col-sm-6 col-md-4 col-lg-3">
-            <a class="produk" href="http://127.0.0.1:8000/produk/{{ $item->idProduk }}">
+            <a class="produk" href="http://127.0.0.1:8000/produk/{{ $item->idProduk }}" data-category="{{ $item->idKategori }}">
                 <div class="card mb-4">
                     <img src="{{ asset('storage/images/' . $item->imageAsset) }}" alt="{{ $item->namaProduk }}" class="card-img-top">
                     <div class="card-body">
@@ -58,8 +39,26 @@
             </a>
         </div>
         @endforeach
-
     </div>
-    
 </div>
+
+<script>
+
+    function filterProducts() {
+        const categorySelect = document.getElementById('kategoriSelect');
+        const selectedCategory = categorySelect.value;
+        const produks = document.querySelectorAll('.produk');
+
+        produks.forEach(produk => {
+          const category = produk.getAttribute('data-category');
+
+          if (selectedCategory === '0' || category === selectedCategory) {
+            produk.classList.remove('hidden');
+          }
+          else {
+            produk.classList.add('hidden');
+          }
+        });
+    }
+</script>
 @endsection()
