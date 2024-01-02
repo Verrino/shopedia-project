@@ -15,10 +15,9 @@ class ProdukController extends Controller
      */
     public function index(Request $request)
     {   
-        
-        $produk = Produk::all();
+        $produk = Produk::where('namaProduk', 'like', '%' . $request['search'] . '%')->get();
         $kategori = Kategori::all();
-        return view('produk.halaman_produk', ['produk' => $produk , 'kategori' => $kategori]);
+        return view('produk.halaman_produk', ['produk' => $produk , 'kategori' => $kategori, 'search' => $request['search']]);
     }
 
 

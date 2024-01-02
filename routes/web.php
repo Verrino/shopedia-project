@@ -35,13 +35,19 @@ Route::post('proses-login', [AuthController::class, 'prosesLogin'])->name('prose
 
 Route::post('proses-signup', [AuthController::class, 'prosesSignUp'])->name('proses-signup');
 
-Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
-
 Route::get('/home', function () {
     return view('home');
 })->name('home');
 
+Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
+
+Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');
+
+Route::post('/produk', [ProdukController::class, 'index'])->name('search');
+
 Route::middleware('auth')->group(function () {
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
     Route::get('/register-seller', function() {
         return view('register-seller');
     })->name('register-seller');
@@ -67,10 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/produk/edit/{idProduk}', [ProdukController::class, 'update'])->name('proses-editproduct');
 
     Route::delete('/produk/delete/{produk}', [ProdukController::class, 'destroy'])->name('proses-deleteproduct');
+
+    
 });
 
-
-Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
-
-
-Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');

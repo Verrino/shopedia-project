@@ -10,20 +10,22 @@
       <div class="col">
         <div class="row">
           <div class="col-md-10"></div>
-          @if (Auth::user()->idPengguna == $penjual->idPengguna)
-          <div class="col-md-1">
-            <form method="GET" action="{{ route('edit-produk', ['idProduk' => $produk->idProduk]) }}">
-              @csrf
-              <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer;">Edit</button>
-          </form>   
-          </div>
-          <div class="col-md-1">
-            <form method="POST" action="{{ route('proses-deleteproduct', ['produk' => $produk]) }}" onsubmit="return confirm('Apakah anda yakin ingin membatalkan penjualan produk ini?');">
+          @if (Auth::user())
+            @if (Auth::user()->idPengguna == $penjual->idPengguna)
+            <div class="col-md-1">
+              <form method="GET" action="{{ route('edit-produk', ['idProduk' => $produk->idProduk]) }}">
                 @csrf
-                @method('DELETE')
-                <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer;">Batalkan</button>
-            </form>     
-          </div>      
+                <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer;">Edit</button>
+            </form>   
+            </div>
+            <div class="col-md-1">
+              <form method="POST" action="{{ route('proses-deleteproduct', ['produk' => $produk]) }}" onsubmit="return confirm('Apakah anda yakin ingin membatalkan penjualan produk ini?');">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer;">Batalkan</button>
+              </form>     
+            </div>      
+            @endif
           @endif
         </div>
         <h1 style="text-align: start">{{$produk->namaProduk}}</h1>
