@@ -49,10 +49,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/proses-register-seller', [PenggunaController::class, 'signSeller'])->name('proses-register-seller');
 
-    Route::get('/cart', function () {
-        return view('cart');
-    })->name('cart');
-    
     Route::get('/profile', function () {
         return view('profile');
     })->name('profile');
@@ -71,28 +67,21 @@ Route::get('/produk', function(){
 Route::get('/detail_produk', function(){
     return view('produk.detail_produk');
 });
-// Route::get('/cart', function () {
-//     return view('cart');
-// })->name('cart');
 
 Route::get('/profile', function () {
     return view('profile');
 })->name('profile');
 
 Route::get('/cart', [CartController::class, 'showCart'])->name('cart');
+Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
+Route::delete('/cart/{cart}', [CartController::class,'destroy'])->name('cart.destroy');
 
 Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
 
 Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');
 
-Route::delete('/cart/{cart}', [CartController::class,'destroy'])->name('cart.destroy');
-
 Route::get('/checkout', function () {
     return view('checkout');
 })->name('checkout');
-
-Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
-
-Route::post('/update-quantity', [CartController::class, 'updateQuantity'])->name('updateQuantity');
 
 

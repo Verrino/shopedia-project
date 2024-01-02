@@ -79,7 +79,7 @@
                         <td><h2><i class="fa-solid fa-bag-shopping"></i></h2></td>
                         <td><h2>Checkout</h2></td>
                     </tr>
-                    <!-- Add checkout information based on your requirements -->
+
                     <tr>
                         <td><i class="fa-solid fa-shopping-cart"></i></td>
                         <th>Items in Cart:</th>
@@ -90,7 +90,7 @@
                         <th>Total Amount:</th>
                         <td></td>
                     </tr>
-                    <!-- Add more checkout details as needed -->
+                    
                     <tr>
                         <td colspan="3">
                             <br>

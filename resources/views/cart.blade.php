@@ -38,24 +38,24 @@
 
 <script>
    document.addEventListener('DOMContentLoaded', function () {
-    var updateButtons = document.querySelectorAll('.update-quantity');
+    var updateTombol = document.querySelectorAll('.update-quantity');
 
-    updateButtons.forEach(function (button) {
+    updateTombol.forEach(function (button) {
         button.addEventListener('click', function () {
             var row = this.closest('tr');
-            var quantityElement = row.querySelector('.quantity');
-            var currentQuantity = parseInt(quantityElement.innerText) || 1;
+            var jumlahElemen = row.querySelector('.quantity');
+            var jumlahSekarang = parseInt(jumlahElemen.innerText) || 1;
 
-            if (this.classList.contains('btn-minus') && currentQuantity > 1) {
-                currentQuantity--;
+            if (this.classList.contains('btn-minus') && jumlahSekarang > 1) {
+                jumlahSekarang--;
             } else if (this.classList.contains('btn-plus')) {
-                currentQuantity++;
+                jumlahSekarang++;
             }
 
-            quantityElement.innerText = currentQuantity;
+            jumlahElemen.innerText = jumlahSekarang;
 
             var price = parseFloat(row.querySelector('.subtotal').dataset.price) || 0;
-            var subtotal = price * currentQuantity;
+            var subtotal = price * jumlahSekarang;
 
             row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
 
@@ -68,19 +68,18 @@
         var subtotalElements = document.querySelectorAll('.subtotal');
 
         subtotalElements.forEach(function (subtotalElement) {
-            var subtotalValue = parseFloat(subtotalElement.innerText.replace('Rp ', '').replace(',', '')) || 0;
-            console.log('Subtotal Value:', subtotalValue);
-            total += subtotalValue;
+            var nilaiSubtotal = parseFloat(subtotalElement.innerText.replace('Rp ', '').replace(',', '')) || 0;
+            console.log('Subtotal Value:', nilaiSubtotal);
+            total += nilaiSubtotal;
         });
 
         console.log('Total Before Formatting:', total);
 
-        // Format the total as Indonesian Rupiah with commas
-        var formattedTotal = 'Rp ' + total.toLocaleString('id-ID', { minimumFractionDigits: 2 });
+        var formatTotal = 'Rp ' + total.toLocaleString('id-ID', { minimumFractionDigits: 2 });
 
-        console.log('Formatted Total:', formattedTotal);
+        console.log('Formatted Total:', formatTotal);
 
-        document.getElementById('totalPrice').innerText = formattedTotal;
+        document.getElementById('totalPrice').innerText = formatTotal;
 }
 
 });
