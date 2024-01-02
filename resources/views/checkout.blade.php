@@ -83,12 +83,12 @@
                     <tr>
                         <td><i class="fa-solid fa-shopping-cart"></i></td>
                         <th>Items in Cart:</th>
-                        <td><!-- Add dynamic content here --></td>
+                        <td></td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-credit-card"></i></td>
                         <th>Total Amount:</th>
-                        <td><!-- Add dynamic content here --></td>
+                        <td></td>
                     </tr>
                     <!-- Add more checkout details as needed -->
                     <tr>

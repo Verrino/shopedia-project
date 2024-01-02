@@ -15,6 +15,7 @@ class Cart extends Model
     protected $fillable = [
         'namaProduk',
         'idPengguna',
+        'idProduk',
         'gambar',
         'hargaProduk',
         'jumlah',

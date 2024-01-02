@@ -93,5 +93,6 @@ Route::get('/checkout', function () {
 
 Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
 
+Route::post('/update-quantity', [CartController::class, 'updateQuantity'])->name('updateQuantity');
 
 
