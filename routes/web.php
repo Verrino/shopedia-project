@@ -61,6 +61,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/addproduct', [ProdukController::class, 'addProduct'])->name('addproduct');
 
     Route::post('/proses-addproduct', [ProdukController::class, 'store'])->name('proses-addproduct');
+
+    Route::get('/produk/edit/{idProduk}', [ProdukController::class, 'edit'])->name('edit-produk');
+
+    Route::post('/produk/edit/{idProduk}', [ProdukController::class, 'update'])->name('proses-editproduct');
+
+    Route::delete('/produk/delete/{produk}', [ProdukController::class, 'destroy'])->name('proses-deleteproduct');
 });
 
 
