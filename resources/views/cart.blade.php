@@ -36,6 +36,56 @@
 
 @section('content')
 
+<script>
+   document.addEventListener('DOMContentLoaded', function () {
+    var updateTombol = document.querySelectorAll('.update-quantity');
+
+    updateTombol.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var row = this.closest('tr');
+            var jumlahElemen = row.querySelector('.quantity');
+            var jumlahSekarang = parseInt(jumlahElemen.innerText) || 1;
+
+            if (this.classList.contains('btn-minus') && jumlahSekarang > 1) {
+                jumlahSekarang--;
+            } else if (this.classList.contains('btn-plus')) {
+                jumlahSekarang++;
+            }
+
+            jumlahElemen.innerText = jumlahSekarang;
+
+            var price = parseFloat(row.querySelector('.subtotal').dataset.price) || 0;
+            var subtotal = price * jumlahSekarang;
+
+            row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
+
+            updateTotalPrice();
+        });
+    });
+
+    function updateTotalPrice() {
+        var total = 0;
+        var subtotalElements = document.querySelectorAll('.subtotal');
+
+        subtotalElements.forEach(function (subtotalElement) {
+            var nilaiSubtotal = parseFloat(subtotalElement.innerText.replace('Rp ', '').replace(',', '')) || 0;
+            console.log('Subtotal Value:', nilaiSubtotal);
+            total += nilaiSubtotal;
+        });
+
+        console.log('Total Before Formatting:', total);
+
+        var formatTotal = 'Rp ' + total.toLocaleString('id-ID', { minimumFractionDigits: 2 });
+
+        console.log('Formatted Total:', formatTotal);
+
+        document.getElementById('totalPrice').innerText = formatTotal;
+}
+
+});
+</script>
+
+
 <div class="container">
     <div class="row row-product">
         <div class="column">
@@ -51,71 +101,36 @@
                     </tr>
                 </thead>
                 <tbody class="align-middle">
-                    <tr>
-                        <td>Smartphone</td>
-                        <td><img src="https://img.freepik.com/free-photo/phone-screen-with-abstract-marble-aesthetic_53876-145553.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="" class="img-keranjang"></td>
-                        <td>Rp 3.999.999</td>
-                        <td>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-minus"></i></button>
-                            <span class="mx-2">1</span>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-plus"></i></button>
-                        </td>
-                        <td>Rp 3.999.999</td>
-                        <th scope="row"><a href=""><i class="fa-solid fa-trash-can"></i></a></th>
-                    </tr>
-                    <tr>
-                        <td>Laptop</td>
-                        <td><img src="https://img.freepik.com/premium-psd/laptop-screen-mockup-psd-desk-retro-home-office-zone_53876-109298.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="" class="img-keranjang"></td>
-                        <td>Rp 11.999.999</td>
-                        <td>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-minus"></i></button>
-                            <span class="mx-2">1</span>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-plus"></i></button>
-                        </td>
-                        <td>Rp 11.999.999</td>
-                        <th scope="row"><a href=""><i class="fa-solid fa-trash-can"></i></a></th>
-                    </tr>
-                    <tr>
-                        <td>Bebek</td>
-                        <td><img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="" class="img-keranjang"></td>
-                        <td>Rp 999.999</td>
-                        <td>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-minus"></i></button>
-                            <span class="mx-2">1</span>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-plus"></i></button>
-                        </td>
-                        <td>Rp 999.999</td>
-                        <th scope="row"><a href=""><i class="fa-solid fa-trash-can"></i></a></th>
-                    </tr>
-                    <tr>
-                        <td>Bebek</td>
-                        <td><img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="" class="img-keranjang"></td>
-                        <td>Rp 999.999</td>
-                        <td>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-minus"></i></button>
-                            <span class="mx-2">1</span>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-plus"></i></button>
-                        </td>
-                        <td>Rp 999.999</td>
-                        <th scope="row"><a href=""><i class="fa-solid fa-trash-can"></i></a></th>
-                    </tr>
-                    <tr>
-                        <td>Bebek</td>
-                        <td><img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="" class="img-keranjang"></td>
-                        <td>Rp 999.999</td>
-                        <td>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-minus"></i></button>
-                            <span class="mx-2">1</span>
-                            <button class="btn btn-dark btn-sm"><i class="fas fa-plus"></i></button>
-                        </td>
-                        <td>Rp 999.999</td>
-                        <th scope="row"><a href=""><i class="fa-solid fa-trash-can"></i></a></th>
-                    </tr>
+                    @foreach ($carts as $cart)
+                        <tr>
+                            <td>{{ $cart->namaProduk }}</td>
+                            <td><img src="{{ asset($cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
+                            <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
+
+                            <td>
+                                <button class="btn btn-dark btn-sm update-quantity btn-minus"><i class="fas fa-minus"></i></button>
+                                <span class="mx-2 quantity">{{ $cart->jumlah }}</span>
+                                <button class="btn btn-dark btn-sm update-quantity btn-plus"><i class="fas fa-plus"></i></button>
+                            </td>
+
+                            <td class="subtotal" data-price="{{ $cart->hargaProduk }}">Rp {{ number_format($cart->subtotal, 2) }}</td>
+                            
+                            <td>
+                                <form action="{{ route('cart.destroy', ['cart' => $cart->idCart]) }}" method="POST">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button type="submit" class="fa-solid fa-trash-can"></button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
     </div>
-    <div class="row">
+</div>
+
+<div class="row">
         <div class="column">
             <table class="table">
                 <thead>
@@ -144,10 +159,10 @@
                 <tbody>
                     <tr>
                         <td class="fw-bold">Total Harga</td>
-                        <td>Rp 20.000.000</td>
+                        <td id="totalPrice">Rp {{ number_format($carts->sum('subtotal'), 2) }}</td>
                         <td>
                             <div class="btn-checkout">
-                                <button class="btn btn-dark btn-sm">Checkout</button>
+                                <a href="{{ route('checkout') }}" class="btn btn-dark btn-sm">Checkout</a>
                             </div>
                         </td>
                     </tr>
@@ -157,4 +172,5 @@
     </div>
 </div>
 
-@endsection()
+
+@endsection

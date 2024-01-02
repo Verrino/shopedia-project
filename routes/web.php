@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -54,10 +55,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/proses-register-seller', [PenggunaController::class, 'signSeller'])->name('proses-register-seller');
 
-    Route::get('/cart', function () {
-        return view('cart');
-    })->name('cart');
-    
     Route::get('/profile', function () {
         return view('profile');
     })->name('profile');
@@ -68,12 +65,17 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/proses-addproduct', [ProdukController::class, 'store'])->name('proses-addproduct');
 
+    Route::get('/cart', [CartController::class, 'showCart'])->name('cart');
+    Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
+    Route::delete('/cart/{cart}', [CartController::class,'destroy'])->name('cart.destroy');
     Route::get('/produk/edit/{idProduk}', [ProdukController::class, 'edit'])->name('edit-produk');
 
     Route::post('/produk/edit/{idProduk}', [ProdukController::class, 'update'])->name('proses-editproduct');
 
     Route::delete('/produk/delete/{produk}', [ProdukController::class, 'destroy'])->name('proses-deleteproduct');
 
-    
+    Route::get('/checkout', function () {
+        return view('checkout');
+    })->name('checkout');
 });
 

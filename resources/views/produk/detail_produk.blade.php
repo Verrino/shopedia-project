@@ -7,6 +7,7 @@
       <div class="col">
         <img src="{{ asset('storage/images/' . $produk->imageAsset) }}" width="450pt" height="450pt" style="margin: 200px 0px 150px 100px">
       </div>
+
       <div class="col">
         <div class="row">
           <div class="col-md-10"></div>
@@ -49,6 +50,7 @@
         <p style="text-align: justify ; padding: 0px 0px 10px 0px">{{$produk->detailProduk}}</p>
         <form action="" method="post">
           @csrf
+          <input type="hidden" name="product_id" value="{{ $produk->idProduk }}" />
           <button type="submit" class="btn btn-success">Add To Cart</button>
         </form>
       </div>
