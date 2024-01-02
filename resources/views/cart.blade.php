@@ -104,7 +104,7 @@
                     @foreach ($carts as $cart)
                         <tr>
                             <td>{{ $cart->namaProduk }}</td>
-                            <td><img src="{{ asset($cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
+                            <td><img src="{{ asset('storage/images/' . $cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
                             <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
 
                             <td>

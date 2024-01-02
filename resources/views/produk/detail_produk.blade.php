@@ -48,9 +48,9 @@
       
         <h4>Detail Produk</h4>
         <p style="text-align: justify ; padding: 0px 0px 10px 0px">{{$produk->detailProduk}}</p>
-        <form action="" method="post">
+        <form action="{{ route('addToCart') }}" method="post">
           @csrf
-          <input type="hidden" name="product_id" value="{{ $produk->idProduk }}" />
+          <input type="hidden" name="idProduk" id="idProduk" value="{{$produk->idProduk}}">
           <button type="submit" class="btn btn-success">Add To Cart</button>
         </form>
       </div>
