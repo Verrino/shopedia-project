@@ -1,5 +1,5 @@
 @extends('layout.master')
-@section('title' , 'Halaman Home')
+@section('title' , 'Shopedia')
 <style>
   .hero-section {
     background: url(https://img.freepik.com/free-photo/laptop-near-smartphone-tags-tablet-packet_23-2147961975.jpg?w=900&t=st=1702804568~exp=1702805168~hmac=8a904b1226634e57c3e43a53250202c9a8d2b05026cb7ad68a815d70dfc4ea31) no-repeat center;
