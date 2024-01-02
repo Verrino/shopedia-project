@@ -23,7 +23,7 @@
             @foreach ($products as $product)
                 @if ($product->idPengguna == Auth::user()->idPengguna)
                     <div class="col-10 col-sm-6 col-md-4 col-lg-3">
-                        <a href="localhost:8000/product/{{ $product->idProduk }}">
+                        <a href="localhost:8000/produk/{{ $product->idProduk }}">
                             <div class="card mb-4">
                                 <img src="{{ asset('storage/images/' . $product->imageAsset) }}" alt="{{ $product->namaProduk }}" class="card-img-top">
                                 <div class="card-body">

@@ -101,7 +101,7 @@
             <a class="nav-link mx-lg-2" aria-current="page" href="{{ route('home') }}">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link mx-lg-2" href="#">Product</a>
+            <a class="nav-link mx-lg-2" href="{{route('produk')}}">Product</a>
           </li>
           <li class="nav-item">
             <a class="nav-link mx-lg-2" href="#">Cart</a>

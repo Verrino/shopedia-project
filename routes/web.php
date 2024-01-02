@@ -63,3 +63,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/proses-addproduct', [ProdukController::class, 'store'])->name('proses-addproduct');
 });
 
+
+Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
+
+
+Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');
