@@ -127,30 +127,68 @@
                     <img src="https://img.freepik.com/free-photo/phone-screen-with-abstract-marble-aesthetic_53876-145553.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Smartphone</h5>
-                        <button>Lihat Semua</button>
+                        <h5>Elektronik</h5>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div class="carousel-item active">
-                <div class="card-kategori me-3 position-relative">
-                  <img src="https://img.freepik.com/premium-psd/laptop-screen-mockup-psd-desk-retro-home-office-zone_53876-109298.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
-                  <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
-                    <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                      <h5>Laptop</h5>
-                      <button>Lihat Semua</button>
+                  <div class="card-kategori me-3 position-relative">
+                    <img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
+                    <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
+                      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+                        <h5>Mainan</h5>
+                      </div>
                     </div>
                   </div>
                 </div>
+                <div class="carousel-item active">
+                  <div class="card-kategori me-3 position-relative">
+                    <img src="https://img.freepik.com/free-photo/collection-beauty-care-products-with-pink-tones_23-2151005531.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
+                      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+                        <h5>Kosmetik</h5>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="carousel-item active">
-                <div class="card-kategori me-3 position-relative">
-                  <img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
-                  <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
-                    <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                      <h5>Toys</h5>
-                      <button>Lihat Semua</button>
+                  <div class="card-kategori me-3 position-relative">
+                    <img src="https://img.freepik.com/free-photo/fashionable-clothing-collection-modern-boutique-store-generated-by-ai_188544-33893.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
+                      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+                        <h5>Fashion</h5>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="carousel-item active">
+                  <div class="card-kategori me-3 position-relative">
+                    <img src="https://img.freepik.com/free-vector/gradient-national-sports-day-illustration_23-2148995776.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
+                      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+                        <h5>Olahraga</h5>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="carousel-item active">
+                  <div class="card-kategori me-3 position-relative">
+                    <img src="https://img.freepik.com/free-photo/living-room-scandinavian-interior-design_53876-146865.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
+                      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+                        <h5>Furniture</h5>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="carousel-item active">
+                  <div class="card-kategori me-3 position-relative">
+                    <img src="https://img.freepik.com/free-photo/supplies-composition-with-blue-background-top-view_23-2149491452.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=ais" alt="">
+                    <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
+                      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+                        <h5>Kebutuhan Rumah Tangga</h5>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -159,7 +197,6 @@
           </div>
         </div>
       </div>
-    </div>
 
     <script>
       $(document).ready(function () {
