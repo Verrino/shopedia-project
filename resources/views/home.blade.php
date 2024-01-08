@@ -85,6 +85,7 @@
     font-size: 30px;
     padding-left: 0.2em;
   }
+  
 
 </style>
 
@@ -114,7 +115,7 @@
             </div>
             <div class="col-md-7">
               <div class="carousel-inner">
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev" >
                   <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                   <span class="visually-hidden">Previous</span>
                 </button>
@@ -122,72 +123,72 @@
                   <span class="carousel-control-next-icon" aria-hidden="true"></span>
                   <span class="visually-hidden">Next</span>
                 </button>
-                <div class="carousel-item active">
+                <div class="carousel-item"  style="height: 510px; width: 750px">
                   <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/phone-screen-with-abstract-marble-aesthetic_53876-145553.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
+                    <img style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-photo/phone-screen-with-abstract-marble-aesthetic_53876-145553.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Elektronik</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Elektronik</h5></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="carousel-item active">
+                <div class="carousel-item"  style="height: 510px; width: 750px">
                   <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
+                    <img style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-photo/closeup-rubber-duck_53876-32073.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.1.137370369.1698152034" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Mainan</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Mainan</h5></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="carousel-item active">
-                  <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/collection-beauty-care-products-with-pink-tones_23-2151005531.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                <div class="carousel-item"  style="height: 510px; width: 750px">
+                  <div class="card-kategori me-3 position-relative" >
+                    <img  style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-photo/collection-beauty-care-products-with-pink-tones_23-2151005531.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Kosmetik</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Kosmetik</h5></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="carousel-item active">
+                <div class="carousel-item"  style="height: 510px; width: 750px">
                   <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/fashionable-clothing-collection-modern-boutique-store-generated-by-ai_188544-33893.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <img style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-photo/fashionable-clothing-collection-modern-boutique-store-generated-by-ai_188544-33893.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Fashion</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Fashion</h5></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="carousel-item active">
+                <div class="carousel-item"  style="height: 510px; width: 750px">
                   <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-vector/gradient-national-sports-day-illustration_23-2148995776.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <img style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-vector/gradient-national-sports-day-illustration_23-2148995776.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Olahraga</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Olahraga</h5></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="carousel-item active">
+                <div class="carousel-item"  style="height: 510px; width: 750px">
                   <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/living-room-scandinavian-interior-design_53876-146865.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
+                    <img style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-photo/living-room-scandinavian-interior-design_53876-146865.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=sph" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Furniture</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Furniture</h5></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="carousel-item active">
+                <div class="carousel-item active" style="height: 510px; width: 750px">
                   <div class="card-kategori me-3 position-relative">
-                    <img src="https://img.freepik.com/free-photo/supplies-composition-with-blue-background-top-view_23-2149491452.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=ais" alt="">
+                    <img style="width: 100%; height: 100%; object-fit: cover" src="https://img.freepik.com/free-photo/supplies-composition-with-blue-background-top-view_23-2149491452.jpg?size=626&ext=jpg&uid=R131304995&ga=GA1.2.137370369.1698152034&semt=ais" alt="">
                     <div class="overlay position-absolute top-0 bottom-0 start-0 end-0 w-100 h-100">
                       <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-                        <h5>Kebutuhan Rumah Tangga</h5>
+                        <a style="text-decoration: none" href="{{route('produk')}}"><h5>Kebutuhan Rumah Tangga</h5></a>
                       </div>
                     </div>
                   </div>

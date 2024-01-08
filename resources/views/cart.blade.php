@@ -59,11 +59,11 @@
 
             row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
 
-            updateTotalPrice();
+            updateTotalPrice(jumlahSekarang);
         });
     });
 
-    function updateTotalPrice() {
+    function updateTotalPrice(jumlahTotal) {
         var total = 0;
         var subtotalElements = document.querySelectorAll('.subtotal');
 
@@ -81,7 +81,11 @@
 
         document.getElementById('totalPrice').innerText = formatTotal;
 
-        window.location.href = "{{ route('checkout') }}?idCart={{ implode(',', $carts->pluck('idCart')->toArray()) }}&totalPrice=" + total;
+        document.getElementById('inputTotalHarga').value = total;
+
+        document.getElementById('inputJumlah').value = jumlahTotal;
+
+        // window.location.href = "{{ route('checkout') }}?idCart={{ implode(',', $carts->pluck('idCart')->toArray()) }}&totalPrice=" + total ;
     }
 });
 </script>
@@ -163,7 +167,12 @@
                         <td id="totalPrice">Rp {{ number_format($carts->sum('subtotal'), 2) }}</td>
                         <td>
                             <div class="btn-checkout">
-                            <a href="{{ route('checkout', ['idCart' => implode(',', $carts->pluck('idCart')->toArray())]) }}" class="btn btn-dark btn-sm">Checkout</a>
+                            <form action="{{route('checkout')}}" method="POST">
+                                @csrf
+                                <input type="text" id="inputTotalHarga" name="inputTotalHarga" hidden> 
+                                <input type="text" name="inputJumlah" id="inputJumlah" hidden>
+                                <button type="submit" class="btn btn-dark btn-sm">Checkout</button>
+                            </form>
                             </div>
                         </td>
                     </tr>
