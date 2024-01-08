@@ -83,12 +83,12 @@
                     <tr>
                         <td><i class="fa-solid fa-shopping-cart"></i></td>
                         <th>Items in Cart:</th>
-                        <td></td>
+                        <td>{{ $carts->count() }}</td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-credit-card"></i></td>
                         <th>Total Amount:</th>
-                        <td></td>
+                        <td>Rp {{ number_format($totalPrice, 2) }}</td>
                     </tr>
                     
                     <tr>

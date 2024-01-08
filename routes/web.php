@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -74,8 +75,6 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/produk/delete/{produk}', [ProdukController::class, 'destroy'])->name('proses-deleteproduct');
 
-    Route::get('/checkout', function () {
-        return view('checkout');
-    })->name('checkout');
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 });
 

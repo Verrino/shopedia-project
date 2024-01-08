@@ -68,7 +68,7 @@
         var subtotalElements = document.querySelectorAll('.subtotal');
 
         subtotalElements.forEach(function (subtotalElement) {
-            var nilaiSubtotal = parseFloat(subtotalElement.innerText.replace('Rp ', '').replace(',', '')) || 0;
+            var nilaiSubtotal = parseFloat(subtotalElement.innerText.replace(/[^\d.-]/g, '')) || 0;
             console.log('Subtotal Value:', nilaiSubtotal);
             total += nilaiSubtotal;
         });
@@ -80,8 +80,9 @@
         console.log('Formatted Total:', formatTotal);
 
         document.getElementById('totalPrice').innerText = formatTotal;
-}
 
+        window.location.href = "{{ route('checkout') }}?idCart={{ implode(',', $carts->pluck('idCart')->toArray()) }}&totalPrice=" + total;
+    }
 });
 </script>
 
@@ -138,9 +139,9 @@
                         <th scope="col" colspan="2">Kurir</th>
                         <td>
                             <select name="kurir" id="kurir" style="width: 50vh;">
-                                <option value="volvo">SiCepat</option>
-                                <option value="saab">JNE</option>
-                                <option value="mercedes">JNT</option>
+                                <option value="sicepat">SiCepat</option>
+                                <option value="jne">JNE</option>
+                                <option value="jnt">JNT</option>
                             </select>    
                         </td>
                     </tr>
@@ -162,7 +163,7 @@
                         <td id="totalPrice">Rp {{ number_format($carts->sum('subtotal'), 2) }}</td>
                         <td>
                             <div class="btn-checkout">
-                                <a href="{{ route('checkout') }}" class="btn btn-dark btn-sm">Checkout</a>
+                            <a href="{{ route('checkout', ['idCart' => implode(',', $carts->pluck('idCart')->toArray())]) }}" class="btn btn-dark btn-sm">Checkout</a>
                             </div>
                         </td>
                     </tr>
