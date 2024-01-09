@@ -16,7 +16,8 @@ return new class extends Migration
             $table->unsignedBigInteger('idPengguna')->index()->nullable();
             $table->unsignedBigInteger('idProduk')->index()->nullable();
             $table->unsignedBigInteger('idKurir')->index()->nullable();
-            $table->integer('jumlahDibeli');  
+            $table->integer('jumlah');
+            $table->integer('totalHarga');
             $table->timestamps();
 
             $table->foreign('idPengguna')->references('idPengguna')->on('penggunas');

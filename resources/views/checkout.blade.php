@@ -83,7 +83,7 @@
                     <tr>
                         <td><i class="fa-solid fa-shopping-cart"></i></td>
                         <th>Items in Cart :</th>
-                        <td>{{ $totalJumlah }}</td>
+                        <td>{{ $carts->count() }}</td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-credit-card"></i></td>
@@ -95,7 +95,27 @@
                         <td colspan="3">
                             <br>
                             <div class="checkout-button">
-                                <button class="btn btn-dark btn-sm">Pay</button>
+                                <form action="{{ route('proses-checkout') }}" method="post">
+                                    @csrf
+                                    @php
+                                        $idCarts = '';
+                                        $index = 0;
+                                    @endphp
+                                    @foreach ($carts as $cart)
+                                        @php
+                                            $index++;
+                                            if ($index == $carts->count()) {
+                                                $idCarts = $idCarts . $cart->idCart;
+                                            }
+                                            else {
+                                                $idCarts = $idCarts . $cart->idCart . ',';
+                                            }
+                                        @endphp
+                                    @endforeach
+                                    <input type="text" name="idCarts" id="idCarts" value="{{ $idCarts }}" hidden>
+                                    <input type="text" name="idKurir" id="idKurir" value="{{ $idKurir}}" hidden>
+                                    <button class="btn btn-dark btn-sm" type="submit">Pay</button>
+                                </form>
                             </div>
                         </td>
                     </tr>
