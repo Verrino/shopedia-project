@@ -2,7 +2,7 @@
 @section('title' , 'Halaman Login')
 
 @section('content')
-    <div class="container mt-5">
+<div class="container mt-5">
         <div class="row">
             <div class="col-4"></div>
             <div class="col-4 border rounded pb-3 pt-3 mt-5">
@@ -26,13 +26,22 @@
                         <input type="password" class="form-control" id="password" name="password">
                     </div>
                     <div class="mb-3 form-check">
-                        <input type="checkbox" class="form-check-input" id="robot">
+                        <input type="checkbox" class="form-check-input" id="robot" onchange="toggleSubmitButton()">
                         <label class="form-check-label" for="robot">I'm not robot</label>
                     </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="submit" class="btn btn-primary" id="submitButton" disabled>Submit</button>
                 </form>
+                <div>Tidak Punya Akun? <a href="{{route('register')}}">Buat Disini...</a></div>
             </div>
             <div class="col-4"></div>
         </div>
     </div>
+        <script>
+            function toggleSubmitButton() {
+                var checkbox = document.getElementById('robot');
+                var submitButton = document.getElementById('submitButton');
+        
+                submitButton.disabled = !checkbox.checked;
+            }
+        </script>
 @endsection

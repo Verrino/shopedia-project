@@ -1,11 +1,12 @@
 @extends('layout.master')
 @section('title', 'My Store')
+@section('content')
 <style>
     a {
         text-decoration: none;
     }
 </style>
-@section('content')
+
     <div class="container">
         <h1 style="margin-top: 80px">My Store</h1>
         <div class="row">
@@ -23,7 +24,7 @@
             @foreach ($products as $product)
                 @if ($product->idPengguna == Auth::user()->idPengguna)
                     <div class="col-10 col-sm-6 col-md-4 col-lg-3">
-                        <a href="localhost:8000/product/{{ $product->idProduk }}">
+                        <a href="http://127.0.0.1:8000/produk/{{ $product->idProduk }}" data-category="{{ $product->idKategori }}">
                             <div class="card mb-4">
                                 <img src="{{ asset('storage/images/' . $product->imageAsset) }}" alt="{{ $product->namaProduk }}" class="card-img-top">
                                 <div class="card-body">

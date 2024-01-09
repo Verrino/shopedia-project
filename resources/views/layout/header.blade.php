@@ -88,8 +88,8 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg fixed-top">
   <div class="container">
-    <img src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" alt="" width="30px">
-    <a class="navbar-brand me-auto" href="#"> ShopediaPlus</a>
+    <a href="{{route('home')}}"><img style="margin-right: 10px" src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" alt="" width="30px"></a>
+    <a  class="navbar-brand me-auto" href="{{route('home')}}"> Shopedia</a>
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
       <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Logo</h5>
@@ -98,16 +98,21 @@
       <div class="offcanvas-body">
         <ul class="navbar-nav justify-content-center flex-grow-1 pe-3 mt-1">
           <li class="nav-item">
-            <a class="nav-link mx-lg-2" aria-current="page" href="{{ route('home') }}">Home</a>
+            <a style="margin-top: 5px" class="nav-link mx-lg-2" aria-current="page" href="{{ route('home') }}">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link mx-lg-2" href="#">Product</a>
+            <a style="margin-top: 5px" class="nav-link mx-lg-2" href="{{route('produk')}}">Product</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link mx-lg-2" href="#">Cart</a>
+            <a style="margin-top: 5px" class="nav-link mx-lg-2" href="{{ route('cart') }}">Cart</a>
           </li>
-          <form class="d-flex mt-2" role="search">
-            <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search">
+          <form class="d-flex mt-2" role="search" action="{{ route('search') }}" method="POST">
+            @csrf
+            @if (isset($search))
+              <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search" id="search" name="search" value="{{$search}}">
+            @else
+              <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search" id="search" name="search">
+            @endif
             <button class="btn btn-outline-success" type="submit">Search</button>
           </form>
         </ul>
@@ -115,6 +120,10 @@
     </div>
     @if (!Auth::check())
       <a href="{{ route('login') }}" class="login-button">Login</a>
+      <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a style="margin-left: 20px" href="{{ route('register') }}" class="login-button">Register</a>
       <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
