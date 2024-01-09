@@ -14,9 +14,6 @@ class CheckoutController extends Controller
         if (!Auth::check()) {
             return redirect()->route('login');
         }
-        if ($request->input('inputTotalHarga') == 0) {
-            return redirect()->route('cart');
-        }
         $idCarts = explode(',', $request->input('inputIdCart'));
         $carts = Cart::whereIn('idCart', $idCarts)->get();
         $totalPrice = $request->input('inputTotalHarga') ?? $carts->sum('subtotal');

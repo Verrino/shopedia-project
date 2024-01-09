@@ -113,7 +113,7 @@
                                         @endphp
                                     @endforeach
                                     <input type="text" name="idCarts" id="idCarts" value="{{ $idCarts }}" hidden>
-                                    <input type="text" name="idKurir" id="idKurir" value="{{ $idKurir}}" hidden>
+                                    <input type="text" name="idKurir" id="idKurir" value="{{ $idKurir }}" hidden>
                                     <button class="btn btn-dark btn-sm" type="submit">Pay</button>
                                 </form>
                             </div>
