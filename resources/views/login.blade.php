@@ -31,6 +31,7 @@
                     </div>
                     <button type="submit" class="btn btn-primary" id="submitButton" disabled>Submit</button>
                 </form>
+                <div>Tidak Punya Akun? <a href="{{route('register')}}">Buat Disini...</a></div>
             </div>
             <div class="col-4"></div>
         </div>

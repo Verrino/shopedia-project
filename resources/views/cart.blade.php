@@ -59,11 +59,11 @@
 
             row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
 
-            updateTotalPrice();
+            updateTotalPrice(jumlahSekarang);
         });
     });
 
-    function updateTotalPrice() {
+    function updateTotalPrice(jumlahTotal) {
         var total = 0;
         var subtotalElements = document.querySelectorAll('.subtotal');
 
@@ -81,7 +81,11 @@
 
         document.getElementById('totalPrice').innerText = formatTotal;
 
-        window.location.href = "{{ route('checkout') }}?idCart={{ implode(',', $carts->pluck('idCart')->toArray()) }}&totalPrice=" + total;
+        document.getElementById('inputTotalHarga').value = total;
+
+        document.getElementById('inputJumlah').value = jumlahTotal;
+
+        // window.location.href = "{{ route('checkout') }}?idCart={{ implode(',', $carts->pluck('idCart')->toArray()) }}&totalPrice=" + total ;
     }
 });
 </script>
@@ -96,7 +100,9 @@
                         <th scope="col">Produk</th>
                         <th scope="col">Gambar</th>
                         <th scope="col">Harga</th>
+                        <th></th>
                         <th scope="col">Jumlah</th>
+                        <th></th>
                         <th scope="col">Subtotal</th>
                         <th scope="col">Hapus</th>
                     </tr>
@@ -109,9 +115,21 @@
                             <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
 
                             <td>
-                                <button class="btn btn-dark btn-sm update-quantity btn-minus"><i class="fas fa-minus"></i></button>
+                                <form action="{{ route('cart.sub', ['idCart' => $cart->idCart]) }}" method="post">
+                                    @csrf
+                                    <button class="btn btn-dark btn-sm btn-minus" type="submit"><i class="fas fa-minus"></i></button>
+                                </form>
+                            </td>
+                            
+                            <td class="text-center">
                                 <span class="mx-2 quantity">{{ $cart->jumlah }}</span>
-                                <button class="btn btn-dark btn-sm update-quantity btn-plus"><i class="fas fa-plus"></i></button>
+                            </td>
+                            
+                            <td>
+                                <form action="{{ route('cart.add', ['idCart' => $cart->idCart]) }}" method="post">
+                                    @csrf
+                                    <button class="btn btn-dark btn-sm btn-plus"><i class="fas fa-plus"></i></button>
+                                </form>
                             </td>
 
                             <td class="subtotal" data-price="{{ $cart->hargaProduk }}">Rp {{ number_format($cart->subtotal, 2) }}</td>
@@ -131,47 +149,51 @@
     </div>
 </div>
 
+<form action="{{route('checkout')}}" method="POST">
+@csrf
 <div class="row">
-        <div class="column">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th scope="col" colspan="2">Kurir</th>
-                        <td>
-                            <select name="kurir" id="kurir" style="width: 50vh;">
-                                <option value="sicepat">SiCepat</option>
-                                <option value="jne">JNE</option>
-                                <option value="jnt">JNT</option>
-                            </select>    
-                        </td>
-                    </tr>
-                </thead>
-            </table>
-        </div>
-    </div>
-    <div class="row">
-        <div class="column">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th scope="col" colspan="2">Total Keranjang Belanja</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="fw-bold">Total Harga</td>
-                        <td id="totalPrice">Rp {{ number_format($carts->sum('subtotal'), 2) }}</td>
-                        <td>
-                            <div class="btn-checkout">
-                            <a href="{{ route('checkout', ['idCart' => implode(',', $carts->pluck('idCart')->toArray())]) }}" class="btn btn-dark btn-sm">Checkout</a>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="column">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col" colspan="2">Kurir</th>
+                    <td>
+                        <select name="idKurir" id="idKurir" style="width: 50vh;">
+                            @foreach ($kurirs as $kurir)
+                                <option value="{{ $kurir->idKurir }}">{{ $kurir->namaKurir }}</option>
+                            @endforeach
+                        </select>    
+                    </td>
+                </tr>
+            </thead>
+        </table>
     </div>
 </div>
+<div class="row">
+    <div class="column">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col" colspan="2">Total Keranjang Belanja</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-bold">Total Harga</td>
+                    <td id="totalPrice">Rp {{ number_format($carts->sum('subtotal'), 2) }}</td>
+                    <td>
+                        <div class="btn-checkout">
+                            <input type="text" id="inputIdCart" name="inputIdCart" hidden value="{{ implode(',', $carts->pluck('idCart')->toArray()) }}">
+                            <input type="text" name="inputJumlah" id="inputJumlah" hidden>
+                            <button type="submit" class="btn btn-dark btn-sm" @if ($carts->count() == 0) disabled @endif>Checkout</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</form>
 
 
 @endsection

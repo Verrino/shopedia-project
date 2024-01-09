@@ -9,4 +9,12 @@ class Penjualan extends Model
 {
     use HasFactory;
     protected $table = 'penjualan';
+
+    protected $fillable = [
+        'idPengguna',
+        'idProduk',
+        'idKurir',
+        'jumlah',
+        'totalHarga',
+    ];
 }

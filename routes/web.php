@@ -67,14 +67,23 @@ Route::middleware('auth')->group(function () {
     Route::post('/proses-addproduct', [ProdukController::class, 'store'])->name('proses-addproduct');
 
     Route::get('/cart', [CartController::class, 'showCart'])->name('cart');
+
     Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
+
+    Route::post('/cart/increment/{idCart}', [CartController::class, 'addIncrement'])->name('cart.add');
+
+    Route::post('/cart/decrement/{idCart}', [CartController::class, 'addDecrement'])->name('cart.sub');
+
     Route::delete('/cart/{cart}', [CartController::class,'destroy'])->name('cart.destroy');
+
     Route::get('/produk/edit/{idProduk}', [ProdukController::class, 'edit'])->name('edit-produk');
 
     Route::post('/produk/edit/{idProduk}', [ProdukController::class, 'update'])->name('proses-editproduct');
 
     Route::delete('/produk/delete/{produk}', [ProdukController::class, 'destroy'])->name('proses-deleteproduct');
 
-    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+
+    Route::post('/checkout/proses', [CheckoutController::class, 'proses'])->name('proses-checkout');
 });
 
