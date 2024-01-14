@@ -31,8 +31,18 @@ class AuthController extends Controller
     {
         $request->validate([
             'emailPengguna' => 'required',
-            'password' => 'required',
+            'password' => 'required|min:8',
+            'confirmPassword' => 'required',
+            'namaPengguna' => 'required',
+            'alamatPengguna' => 'required',
+            'jenisKelamin' => 'required',
         ]);
+
+        if ($request->password != $request->confirmPassword) {
+            return back()->withErrors([
+                'confirmPassword' => 'Password dan Confirm Password tidak sama.',
+            ]);
+        }
 
         $request['password'] = bcrypt($request->password);
 

@@ -8,6 +8,12 @@
             <div class="col-4 border rounded pb-3 pt-3 mt-5">
                 <form action="{{ route('proses-signup') }}" method="post">
                     @csrf
+                    <h3 class="text-center">Register</h3>
+                    @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <li>{{ $errors->first() }}</li>
+                    </div>
+                    @endif
                     <div class="mb-3">
                         <label for="email" class="form-label">Alamat Email</label>
                         <input type="email" name="emailPengguna" id="email" class="form-control" aria-describedby="emailHelp">
@@ -15,10 +21,10 @@
                     </div>
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" name="password" id="password" class="form-control">
+                        <input type="password" name="password" id="password" class="form-control" >
                     </div>
                     <div class="mb-3">
-                        <label for="cpassword" class="form-label">Konfirmasi Password</label>
+                        <label for="confirmPassword" class="form-label">Konfirmasi Password</label>
                         <input type="password" name="confirmPassword" id="confirmPassword" class="form-control">
                     </div>
                     <div class="mb-3">
@@ -39,12 +45,20 @@
                         </select>
                     </div>
                     <div class="mb-3 form-check">
-                        <input type="checkbox" name="cekRobot" id="cekRobot" class="form-check-input">
+                        <input type="checkbox" name="cekRobot" id="cekRobot" class="form-check-input" onchange="toggleSubmitButton()">
                         <label for="cekRobot" class="form-check-label">Saya bukan robot</label>
                     </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="submit" class="btn btn-primary" id="submitButton" disabled>Submit</button>
                 </form>
             </div>
+            <script>
+                function toggleSubmitButton() {
+                    var checkbox = document.getElementById('cekRobot');
+                    var submitButton = document.getElementById('submitButton');
+            
+                    submitButton.disabled = !checkbox.checked;
+                }
+            </script>
             <div class="col-4"></div>
         </div>
     </div>
