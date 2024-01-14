@@ -84,14 +84,24 @@ class CartController extends Controller
     {
         $cart = Cart::find($idCart);
 
-        $cart->decrement('jumlah');
+        if ($cart) {
+            $cart->jumlah--;
 
-        $cart->update(['subtotal' => $cart->hargaProduk * $cart->jumlah]);
-
-        $totalPrice = Cart::where('idPengguna', $cart->idPengguna)->sum('subtotal');
-
-        $cart->update(['totalPrice' => $totalPrice]);
+            if ($cart->jumlah <= 0) {
+                $cart->delete();
+            } else {
+                $this->updateCart($cart);
+            }
+        }
 
         return redirect()->route('cart');
+    }
+
+    private function updateCart(Cart $cart)
+    {
+        $cart->update([
+            'subtotal' => $cart->hargaProduk * $cart->jumlah,
+            'totalPrice' => Cart::where('idPengguna', $cart->idPengguna)->sum('subtotal')
+        ]);
     }
 }

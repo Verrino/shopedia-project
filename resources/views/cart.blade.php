@@ -37,7 +37,7 @@
 @section('content')
 
 <script>
-   document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', function () {
     var updateTombol = document.querySelectorAll('.update-quantity');
 
     updateTombol.forEach(function (button) {
@@ -46,20 +46,24 @@
             var jumlahElemen = row.querySelector('.quantity');
             var jumlahSekarang = parseInt(jumlahElemen.innerText) || 1;
 
-            if (this.classList.contains('btn-minus') && jumlahSekarang > 1) {
-                jumlahSekarang--;
+            if (this.classList.contains('btn-minus')) {
+                jumlahSekarang = Math.max(1, jumlahSekarang - 1);
             } else if (this.classList.contains('btn-plus')) {
                 jumlahSekarang++;
             }
 
             jumlahElemen.innerText = jumlahSekarang;
 
-            var price = parseFloat(row.querySelector('.subtotal').dataset.price) || 0;
-            var subtotal = price * jumlahSekarang;
+            if (jumlahSekarang === 0) {
+                row.querySelector('.remove-form').submit();
+            } else {
+                var price = parseFloat(row.querySelector('.subtotal').dataset.price) || 0;
+                var subtotal = price * jumlahSekarang;
 
-            row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
+                row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
 
-            updateTotalPrice(jumlahSekarang);
+                updateTotalPrice(jumlahSekarang);
+            }
         });
     });
 
@@ -135,7 +139,7 @@
                             <td class="subtotal" data-price="{{ $cart->hargaProduk }}">Rp {{ number_format($cart->subtotal, 2) }}</td>
                             
                             <td>
-                                <form action="{{ route('cart.destroy', ['cart' => $cart->idCart]) }}" method="POST">
+                                <form class="remove-form" action="{{ route('cart.destroy', ['cart' => $cart->idCart]) }}" method="POST">
                                     @method('DELETE')
                                     @csrf
                                     <button type="submit" class="fa-solid fa-trash-can"></button>
