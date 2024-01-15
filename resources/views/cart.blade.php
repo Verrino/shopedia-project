@@ -113,6 +113,7 @@
                 </thead>
                 <tbody class="align-middle">
                     @foreach ($carts as $cart)
+                    @if ($cart->idPengguna == Auth::user()->idPengguna)
                         <tr>
                             <td>{{ $cart->namaProduk }}</td>
                             <td><img src="{{ asset('storage/images/' . $cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
@@ -146,6 +147,7 @@
                                 </form>
                             </td>
                         </tr>
+                        @endif
                     @endforeach
                 </tbody>
             </table>
