@@ -2,10 +2,9 @@
 @section('title' , 'Halaman Login')
 
 @section('content')
-<div class="container mt-5">
+<div class="container" style="display: flex; justify-content: center; align-items: center; height: 100vh;">
         <div class="row">
-            <div class="col-4"></div>
-            <div class="col-4 border rounded pb-3 pt-3 mt-5">
+            <div class="col-12 border rounded pb-3 pt-3">
                 <form action="{{ route('proses-login') }}" method="POST">
                     @csrf
                     <h3 class="text-center">Login</h3>
@@ -19,7 +18,6 @@
                     <div class="mb-3">
                         <label for="emailPengguna" class="form-label">Email address</label>
                         <input type="email" class="form-control" id="emailPengguna" name="emailPengguna" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
                     </div>
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
@@ -29,7 +27,9 @@
                         <input type="checkbox" class="form-check-input" id="robot" onchange="toggleSubmitButton()">
                         <label class="form-check-label" for="robot">I'm not robot</label>
                     </div>
-                    <button type="submit" class="btn btn-primary" id="submitButton" disabled>Submit</button>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary" id="submitButton" disabled>Submit</button>
+                    </div>
                 </form>
                 <div>Tidak Punya Akun? <a href="{{route('register')}}">Buat Disini...</a></div>
             </div>

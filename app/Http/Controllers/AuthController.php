@@ -23,7 +23,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'emailPengguna' => 'The provided credentials do not match our records.',
+            'emailPengguna' => 'Email atau Password salah',
         ]);
     }
 
