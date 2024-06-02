@@ -12,7 +12,7 @@
     <style>
 
       .navbar {
-        background-color: #fff;
+        background-color: #D9EDEB;
         height: 70px;
         margin: 20px;
         border-radius: 16px;

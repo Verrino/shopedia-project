@@ -2,11 +2,14 @@
 @section('title', $penjual->namaPengguna . " - " . $produk->namaProduk)
 @section('content')
 
+
   <div class="container">
     <div class="row align-items-center">
       <div class="col">
-        <img src="{{ asset('storage/images/' . $produk->imageAsset) }}" width="450pt" height="450pt" style="margin: 200px 0px 150px 100px">
+          <img src="{{ asset('storage/images/' . $produk->imageAsset) }}" width="450pt" height="450pt" style="margin: 200px 0px 150px 100px">
+        
       </div>
+      
 
       <div class="col">
         <div class="row">
@@ -29,17 +32,18 @@
             @endif
           @endif
         </div>
-        <h1 style="text-align: start">{{$produk->namaProduk}}</h1>
+        <h1 style="text-align: start mt-3">{{$produk->namaProduk}}</h1>
         <h4>Rp. {{ number_format($produk->hargaProduk, 0, ',', '.') }}</h4>
-        <div class="card">
+        <div class="card mb-4 mt-4" style="background: linear-gradient(white, pink)">
           <div class="card-body">
             <div class="row">
               <div class="col-md-12 text-left">
-                <h4 class="card-title">{{ $penjual->namaPengguna }}</h4>
-                <p class="card-text">
-                  <strong>Alamat:</strong> {{ $penjual->alamatPengguna }}
+                <h4 class="card-title" ><strong>Toko </strong>{{ $penjual->namaPengguna }}</h4>
+                <p class="card-text" >
+                <strong>Aktif dari:</strong> {{ $penjual->updated_at->format('d M Y') }}
                   <br>
-                  <strong>Berjualan dari:</strong> {{ $penjual->updated_at->format('d M Y') }}
+
+                  <strong>Alamat:</strong> {{ $penjual->alamatPengguna }}
                 </p>
               </div>
             </div>
