@@ -1,4 +1,4 @@
-@extends('layout.master')
+@extends('layout.layout_cart')
 @section('title', 'Detail Produk')
 <style>
     .form-control {
@@ -32,12 +32,14 @@
     .img-keranjang {
         width: 70px;
     }
+
+    
 </style>
 
 @section('content')
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+   document.addEventListener('DOMContentLoaded', function () {
     var updateTombol = document.querySelectorAll('.update-quantity');
 
     updateTombol.forEach(function (button) {
@@ -46,24 +48,20 @@
             var jumlahElemen = row.querySelector('.quantity');
             var jumlahSekarang = parseInt(jumlahElemen.innerText) || 1;
 
-            if (this.classList.contains('btn-minus')) {
-                jumlahSekarang = Math.max(1, jumlahSekarang - 1);
+            if (this.classList.contains('btn-minus') && jumlahSekarang > 1) {
+                jumlahSekarang--;
             } else if (this.classList.contains('btn-plus')) {
                 jumlahSekarang++;
             }
 
             jumlahElemen.innerText = jumlahSekarang;
 
-            if (jumlahSekarang === 0) {
-                row.querySelector('.remove-form').submit();
-            } else {
-                var price = parseFloat(row.querySelector('.subtotal').dataset.price) || 0;
-                var subtotal = price * jumlahSekarang;
+            var price = parseFloat(row.querySelector('.subtotal').dataset.price) || 0;
+            var subtotal = price * jumlahSekarang;
 
-                row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
+            row.querySelector('.subtotal').innerText = 'Rp ' + subtotal.toFixed(2);
 
-                updateTotalPrice(jumlahSekarang);
-            }
+            updateTotalPrice(jumlahSekarang);
         });
     });
 
@@ -113,41 +111,39 @@
                 </thead>
                 <tbody class="align-middle">
                     @foreach ($carts as $cart)
-                    @if ($cart->idPengguna == Auth::user()->idPengguna)
                         <tr>
                             <td>{{ $cart->namaProduk }}</td>
                             <td><img src="{{ asset('storage/images/' . $cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
                             <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
 
                             <td>
-                                <form action="{{ route('cart.sub', ['idCart' => $cart->idCart]) }}" method="post">
+                                <form style="margin-top: 20px" action="{{ route('cart.sub', ['idCart' => $cart->idCart]) }}" method="post">
                                     @csrf
-                                    <button class="btn btn-dark btn-sm btn-minus" type="submit"><i class="fas fa-minus"></i></button>
+                                    <button class="btn btn-danger btn-sm btn-minus" type="submit"><i class="fas fa-minus"></i></button>
                                 </form>
                             </td>
                             
-                            <td class="text-center">
+                            <td class="text-left" style="padding-left: 20px">
                                 <span class="mx-2 quantity">{{ $cart->jumlah }}</span>
                             </td>
                             
-                            <td>
-                                <form action="{{ route('cart.add', ['idCart' => $cart->idCart]) }}" method="post">
+                            <td >
+                                <form style="margin-top: 20px" action="{{ route('cart.add', ['idCart' => $cart->idCart]) }}" method="post">
                                     @csrf
-                                    <button class="btn btn-dark btn-sm btn-plus"><i class="fas fa-plus"></i></button>
+                                    <button class="btn btn-success btn-sm btn-plus" ><i class="fas fa-plus"></i></button>
                                 </form>
                             </td>
 
                             <td class="subtotal" data-price="{{ $cart->hargaProduk }}">Rp {{ number_format($cart->subtotal, 2) }}</td>
                             
                             <td>
-                                <form class="remove-form" action="{{ route('cart.destroy', ['cart' => $cart->idCart]) }}" method="POST">
+                                <form style="margin-top: 20px; margin-left: 10px" action="{{ route('cart.destroy', ['cart' => $cart->idCart]) }}" method="POST">
                                     @method('DELETE')
                                     @csrf
                                     <button type="submit" class="fa-solid fa-trash-can"></button>
                                 </form>
                             </td>
                         </tr>
-                        @endif
                     @endforeach
                 </tbody>
             </table>
@@ -164,7 +160,7 @@
                 <tr>
                     <th scope="col" colspan="2">Kurir</th>
                     <td>
-                        <select name="idKurir" id="idKurir" style="width: 50vh;">
+                        <select class="form-select" name="idKurir" id="idKurir"  style="width: 50vh; height: 4vh;" >
                             @foreach ($kurirs as $kurir)
                                 <option value="{{ $kurir->idKurir }}">{{ $kurir->namaKurir }}</option>
                             @endforeach
@@ -178,11 +174,7 @@
 <div class="row">
     <div class="column">
         <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col" colspan="2">Total Keranjang Belanja</th>
-                </tr>
-            </thead>
+          
             <tbody>
                 <tr>
                     <td class="fw-bold">Total Harga</td>
@@ -191,7 +183,7 @@
                         <div class="btn-checkout">
                             <input type="text" id="inputIdCart" name="inputIdCart" hidden value="{{ implode(',', $carts->pluck('idCart')->toArray()) }}">
                             <input type="text" name="inputJumlah" id="inputJumlah" hidden>
-                            <button type="submit" class="btn btn-dark btn-sm" @if ($carts->count() == 0) disabled @endif>Checkout</button>
+                            <button type="submit" class="btn btn-success btn-sm" @if ($carts->count() == 0) disabled @endif>Checkout</button>
                         </div>
                     </td>
                 </tr>

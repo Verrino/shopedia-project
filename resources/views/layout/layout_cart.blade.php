@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>@yield('title')</title>
+
+    <style>
+
+      .navbar {
+        background-color: #fff;
+        height: 70px;
+        margin: 20px;
+        border-radius: 16px;
+        padding: 0.5rem;
+      }
+
+      .navbar-brand {
+        font-weight: 500;
+        color: #009978;
+        font-size: 24px;
+        transition: 0.3s color;
+      }
+
+      .login-button {
+        background-color: #009978;
+        color: #fff;
+        font-size: 14px;
+        padding: 8px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: 0.3s background-color;
+      }
+
+      .login-button:hover {
+        background-color: #00b383;
+      }
+
+      .navbar-toggler {
+        border: none;
+        font-size: 1.25rem;
+      }
+
+      .navbar-toggler:focus, .btn-close:focus {
+        box-shadow: none;
+        outline: none;
+      }
+
+      .nav-link {
+        color: #666777;
+        font-weight: 500;
+        position: relative;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: #000;
+      }
+
+      @media (min-width: 991px) {
+        .nav-link::before {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 0;
+          height: 2px;
+          background-color: #009970;
+          visibility: hidden;
+          transition: 0.3s ease-in-out;
+        }
+
+        .nav-link:hover::before, .nav-link.active::before {
+          width: 100%;
+          visibility: visible;
+        }
+      }
+      
+
+    </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a href="{{route('home')}}"><img style="margin-right: 10px" src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" alt="" width="30px"></a>
+    <a  class="navbar-brand me-auto" href="{{route('home')}}"> Shopedia</a>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Logo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-center flex-grow-1 pe-3 mt-1">
+          <li class="nav-item">
+            <a style="margin-top: 5px" class="nav-link mx-lg-2" aria-current="page" href="{{ route('home') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a style="margin-top: 5px" class="nav-link mx-lg-2" href="{{route('produk')}}">Product</a>
+          </li>
+          <li class="nav-item">
+            <a style="margin-top: 5px" class="nav-link mx-lg-2" href="{{ route('cart') }}">Cart</a>
+          </li>
+          <form class="d-flex mt-2" role="search" action="{{ route('search') }}" method="POST">
+            @csrf
+            @if (isset($search))
+              <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search" id="search" name="search" value="{{$search}}">
+            @else
+              <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search" id="search" name="search">
+            @endif
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </ul>
+      </div>
+    </div>
+    @if (!Auth::check())
+      <a href="{{ route('login') }}" class="login-button">Login</a>
+      <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a style="margin-left: 20px" href="{{ route('register') }}" class="login-button">Register</a>
+      <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    @else
+    <ul class="navbar-nav">
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle mx-lg-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          {{ Auth::user()->namaPengguna }}
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{{route('profile')}}">Profile</a></li>
+          @if (Auth::user()->rolePengguna == 'pembeli')
+            <li><a class="dropdown-item" href="{{ route('register-seller') }}">Become a Seller</a></li>
+          @else
+            <li><a class="dropdown-item" href="{{route('mystore')}}">My Store</a></li>
+          @endif
+          <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+    @endif
+  </div>
+  </nav>
+  <!-- End Navbar -->
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+  @yield('content')
