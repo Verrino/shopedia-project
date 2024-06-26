@@ -34,6 +34,7 @@
         </div>
         <h1 style="text-align: start mt-3">{{$produk->namaProduk}}</h1>
         <h4>Rp. {{ number_format($produk->hargaProduk, 0, ',', '.') }}</h4>
+        <p>Stock: {{ $produk->stock }}</p>
         <div class="card mb-4 mt-4" style="background: linear-gradient(white, pink)">
           <div class="card-body">
             <div class="row">
