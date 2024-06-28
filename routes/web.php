@@ -56,9 +56,11 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/proses-register-seller', [PenggunaController::class, 'signSeller'])->name('proses-register-seller');
 
-    Route::get('/profile', function () {
-        return view('profile');
-    })->name('profile');
+    Route::get('/profile', [PenggunaController::class, 'profilePage'])->name('profile');
+
+    Route::get('/edit-profile', [PenggunaController::class, 'editPage'])->name('edit-profile');
+
+    Route::post('/edit-profile', [PenggunaController::class, 'update'])->name('proses-editprofile');
     
     Route::get('/mystore', [PenggunaController::class, 'storePage'])->name('mystore');
 

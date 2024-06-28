@@ -33,7 +33,7 @@
 
 @section('content')
 
-<div class="container pt-5">
+<div class="container" style="margin-top: 100px">
   <div class="row mb-3">
     <div class="col-md-4">
       <label for="kategoriSelect" class="form-label">Filter by Category</label>
@@ -52,7 +52,7 @@
         <div class="card h-100 shadow-sm"> <img src="{{ asset('storage/images/' . $item->imageAsset) }}" alt="{{ $item->namaProduk }}" class="card-img-top">
           <div class="card-body">
             <h5 class="card-title">{{ $item->namaProduk }}</h5>
-            <p class="card-text">Rp. {{ $item->hargaProduk }}</p>
+            <p class="card-text">Rp. {{ number_format($item->hargaProduk, 0, ',', '.') }}</p>
           </div>
         </div>
       </a>

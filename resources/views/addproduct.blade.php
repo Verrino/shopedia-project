@@ -1,11 +1,27 @@
 @extends('layout.master')
 @section('title', 'Add Product')
 
+<style>
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    
+    .form-container {
+      width: 50%;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+  </style>
+
 @section('content')
-<div class="container mt-5">
+<div class="container">
     <div class="row">
-        <div class="col-4"></div>
-        <div class="col-4 border rounded pb-3 pt-3 mt-5">
+        <div class="col-12 border rounded">
             <form action="{{ route('proses-addproduct') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @foreach($errors->all() as $error)
@@ -30,7 +46,6 @@
                 <button type="submit" class="btn btn-primary mt-3">Submit</button>
             </form>
         </div>
-        <div class="col-4"></div>
     </div>
 </div>
 @endsection

@@ -22,6 +22,7 @@ class Pengguna extends Model implements Authenticatable
         'remember_token',
         'alamatPengguna',
         'jenisKelamin',
+        'noTelepon'
     ];
 
     public function getAuthIdentifierName()

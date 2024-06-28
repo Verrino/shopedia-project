@@ -54,9 +54,19 @@ class PenggunaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        //
+        $idPengguna = $request['idPengguna'];
+        $pengguna = Pengguna::where('idPengguna', $idPengguna);
+
+        $pengguna->update([
+            'emailPengguna' => $request['emailPengguna'],
+            'namaPengguna' => $request['namaPengguna'],
+            'alamatPengguna' => $request['alamatPengguna'],
+            'noRekening' => $request['noRekening']
+        ]);
+
+        return redirect()->route('profile', compact('pengguna'));
     }
 
     /**
@@ -67,9 +77,9 @@ class PenggunaController extends Controller
         //
     }
 
-    public function signSeller() {
-        $pengguna = Auth::user();
-        $pengguna->update(['rolePengguna' => 'penjual']);
+    public function signSeller(Request $request) {
+        $pengguna = Pengguna::where('idPengguna', Auth::user()->idPengguna);
+        $pengguna->update(['rolePengguna' => 'penjual', 'noRekening' => $request['noRekening']]);
 
         return redirect()->route('home');
     }
@@ -77,5 +87,19 @@ class PenggunaController extends Controller
     public function storePage() {
         $products = Produk::all();
         return view('mystore', compact('products'));
+    }
+
+    public function profilePage() 
+    {
+        $pengguna = Auth::user();
+
+        return view('profile', compact('pengguna'));
+    }
+
+    public function editPage() 
+    {
+        $pengguna = Auth::user();
+
+        return view('edit_profile', compact('pengguna'));
     }
 }

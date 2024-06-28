@@ -1,6 +1,7 @@
 @extends('layout.layout_cart')
 @section('title', 'Detail Produk')
 <style>
+
     .form-control {
         width: 350px;
     }

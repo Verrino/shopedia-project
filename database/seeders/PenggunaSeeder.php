@@ -22,7 +22,9 @@ class PenggunaSeeder extends Seeder
                 'password' => Hash::make('123456'),
                 'alamatPengguna' => 'Jalan Bunga 123',
                 'jenisKelamin' => 'L',
-                'rolePengguna' => 'penjual'
+                'rolePengguna' => 'penjual',
+                'noTelepon' => '082145127512',
+                'noRekening' => '80143642'
             ],[
                 'idPengguna' => '2',
                 'namaPengguna' => 'Agus',
@@ -30,7 +32,8 @@ class PenggunaSeeder extends Seeder
                 'password' => Hash::make('1234567'),
                 'alamatPengguna' => 'Jalan Singa 123',
                 'jenisKelamin' => 'L',
-                'rolePengguna' => 'pembeli'
+                'rolePengguna' => 'pembeli',
+                'noTelepon' => '082397421522'
             ],
         ];
 

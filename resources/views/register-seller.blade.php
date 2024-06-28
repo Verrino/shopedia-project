@@ -1,17 +1,31 @@
 @extends('layout.master')
 @section('title' , 'Register Seller')
 
+<style>
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+  </style>
+
 @section('content')
-    <div class="container mt-5">
+    <div class="container">
         <div class="row">
-            <div class="col-4"></div>
-            <div class="col-4 border rounded pb-3 pt-3 mt-5">
+            <div class="col-12 border rounded pb-3 pt-3">
                 <form action="{{ route('proses-register-seller') }}" method="POST">
                     @csrf
                     <h3 class="text-center">Register Seller</h3>
 
-                    <label for="fotoKtp">Foto KTP</label>
-                    <input type="file" name="fotoKtp" id="fotoKtp" class="form-control" onchange="toggleSubmitButton()">
+                    <div class="mb-3">
+                        <label for="fotoKtp">Foto KTP</label>
+                        <input type="file" name="fotoKtp" id="fotoKtp" class="form-control" onchange="toggleSubmitButton()">
+                    </div>
+                    <div class="mb-3">
+                        <label for="noRekening">Nomor Rekening</label>
+                        <input type="text" name="noRekening" id="noRekening" class="form-control" required>
+                    </div>
                     <div class="mb-3 form-check">
                         <input type="checkbox" name="cekSeller" id="cekSeller" class="form-check-input" onchange="toggleSubmitButton()">
                         <label for="cekSeller" class="form-check-label">Anda yakin ingin menjadi Penjual?</label>
@@ -30,7 +44,6 @@
                     </script>
                 </form>
             </div>
-            <div class="col-4"></div>
         </div>
     </div>
 @endsection

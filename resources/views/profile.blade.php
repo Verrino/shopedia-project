@@ -13,8 +13,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 130px;
-    padding-bottom: 70px;
+    height: 100%;
+    width: 100%;
 }
 
 .profile {
@@ -45,7 +45,6 @@
     background: #F0FEFF;
     font-family: roboto;
     padding: 25px;
-    padding-top: 70px;
 }
 
 
@@ -69,28 +68,45 @@
             <div class="profile-info">
                 <table>
                     <tr>
-                        <td><h2><i class="fa-solid fa-circle-user me-2"></i></h2></td>
+                        <td><h2><i class="fa-solid fa-circle-user"></i></h2></td>
                         <td><h2>Profile</h2></td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-user"></i></td>
-                        <th>Nama:</th>
-                        <td>{{Auth()->user()->namaPengguna}}</td>
+                        <th>Nama</th>
+                        <th>:</th>
+                        <td>{{$pengguna->namaPengguna}}</td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-envelope"></i></td>
-                        <th>Email:</th>
-                        <td>{{Auth()->user()->emailPengguna}}</td>
+                        <th>Email</th>
+                        <th>:</th>
+                        <td>{{$pengguna->emailPengguna}}</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-home"></i></td>
+                        <th>Alamat</th>
+                        <th>:</th>
+                        <td>{{$pengguna->alamatPengguna}}</td>
                     </tr>
                     <tr>
                         <td><i class="fa-solid fa-address-book"></i></td>
-                        <th>Address:</th>
-                        <td>{{Auth()->user()->alamatPengguna}}</td>
+                        <th>No. Telepon</th>
+                        <th>:</th>
+                        <td>{{$pengguna->noTelepon}}</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-university"></i></td>
+                        <th>No. Rekening</th>
+                        <th>:</th>
+                        <td>{{$pengguna->noRekening == null ? 'Belum ada rekening' : $pengguna->noRekening}}</td>
                     </tr>
                     <tr>
                         <td colspan="3">
                             <br>
-                            <button class="btn btn-dark btn-sm" style="width:300px;">Logout</button>
+                            <form action="{{ route('edit-profile') }}" method="get">
+                                <button class="btn btn-dark btn-sm" style="width:300px;">Edit Profile</button>
+                            </form>
                         </td>
                     </tr>
                 </table>

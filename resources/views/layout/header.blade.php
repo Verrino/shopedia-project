@@ -11,12 +11,22 @@
 
     <style>
 
+      body {
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+      }
+
       .navbar {
         background-color: #D9EDEB;
         height: 70px;
         margin: 20px;
         border-radius: 16px;
         padding: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
       }
 
       .navbar-brand {
@@ -79,15 +89,12 @@
           visibility: visible;
         }
       }
-      
-
     </style>
 </head>
 
 <body>
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
     <a href="{{route('home')}}"><img style="margin-right: 10px" src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" alt="" width="30px"></a>
     <a  class="navbar-brand me-auto" href="{{route('home')}}"> Shopedia</a>
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
@@ -133,7 +140,7 @@
         <a class="nav-link dropdown-toggle mx-lg-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
           {{ Auth::user()->namaPengguna }}
         </a>
-        <ul class="dropdown-menu">
+        <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item" href="{{route('profile')}}">Profile</a></li>
           @if (Auth::user()->rolePengguna == 'pembeli')
             <li><a class="dropdown-item" href="{{ route('register-seller') }}">Become a Seller</a></li>
@@ -145,7 +152,6 @@
       </li>
     </ul>
     @endif
-  </div>
   </nav>
   <!-- End Navbar -->
 

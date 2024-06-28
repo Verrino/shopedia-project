@@ -29,8 +29,8 @@
                             <input type="password" name="password" id="password" class="form-control">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="alamatPengguna" class="form-label">Alamat</label>
-                            <input type="text" name="alamatPengguna" id="alamatPengguna" class="form-control">
+                            <label for="noTelepon" class="form-label">Nomor Telepon</label>
+                            <input type="text" name="noTelepon" id="noTelepon" class="form-control">
                         </div>
                     </div>
                     <div class="row">
@@ -45,6 +45,12 @@
                                 <option value="L">Laki-laki</option>
                                 <option value="P">Perempuan</option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="alamatPengguna" class="form-label">Alamat</label>
+                            <input type="text" name="alamatPengguna" id="alamatPengguna" class="form-control">
                         </div>
                     </div>
                     <div class="mb-3 form-check">
