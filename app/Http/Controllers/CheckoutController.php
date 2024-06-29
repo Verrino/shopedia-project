@@ -48,6 +48,8 @@ class CheckoutController extends Controller
             $cart->delete();
         }
 
-        return redirect()->route('home');
+        return redirect()->route('ty');
     }
+
+   
 }
