@@ -5,19 +5,17 @@
   .container {
       display: flex;
       justify-content: center;
-      align-items: center;
       height: 100%;
       width: 100%;
+      margin-top: 100px;
   }
 </style>
 
 @section('content')
-
-
   <div class="container">
-    <div class="row align-items-center">
+    <div class="row">
       <div class="col">
-          <img src="{{ asset('storage/images/' . $produk->imageAsset) }}" width="450pt" height="450pt" style="margin: 200px 0px 150px 100px">
+          <img src="{{ asset('storage/images/' . $produk->imageAsset) }}" width="450pt" height="450pt" style="margin: 50px 0px 150px 100px">
         
       </div>
       
@@ -64,11 +62,15 @@
       
         <h4>Detail Produk</h4>
         <p style="text-align: justify ; padding: 0px 0px 10px 0px">{{$produk->detailProduk}}</p>
+        @if ($produk->stock == 0)
+          <button type="button" class="btn btn-success" disabled>Habis</button>
+        @else
         <form action="{{ route('addToCart') }}" method="post">
           @csrf
           <input type="hidden" name="idProduk" id="idProduk" value="{{$produk->idProduk}}">
           <button type="submit" class="btn btn-success">Add To Cart</button>
         </form>
+        @endif
       </div>
     </div>
   </div>

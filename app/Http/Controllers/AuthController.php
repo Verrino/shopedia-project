@@ -30,7 +30,7 @@ class AuthController extends Controller
     public function prosesSignUp(Request $request)
     {
         $request->validate([
-            'emailPengguna' => 'required',
+            'emailPengguna' => 'required|unique:penggunas,emailPengguna',
             'password' => 'required|min:8',
             'confirmPassword' => 'required',
             'namaPengguna' => 'required',

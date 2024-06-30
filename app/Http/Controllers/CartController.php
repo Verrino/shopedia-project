@@ -15,9 +15,16 @@ class CartController extends Controller
         $user = Auth::user();
         if ($user) {
             $carts = Cart::where('idPengguna', $user->idPengguna)->get();
+            $produks = [];
+
+            foreach ($carts as $cart) {
+                $produk = Produk::find($cart->idProduk);
+
+                array_push($produks, $produk);
+            }
             $kurirs = Kurir::all();
     
-            return view('cart', compact('carts', 'kurirs'));
+            return view('cart', compact('carts', 'kurirs', 'produks'));
         }
     
         return redirect()->route('login')->with('error', 'Please log in to view your cart.');
@@ -44,8 +51,10 @@ class CartController extends Controller
             ->first();
 
         if ($existingCartItem) {
-            $existingCartItem->increment('jumlah');
-            $existingCartItem->update(['subtotal' => $existingCartItem->hargaProduk * $existingCartItem->jumlah]);
+            if ($existingCartItem->jumlah < $produk->stock) {
+                $existingCartItem->increment('jumlah');
+                $existingCartItem->update(['subtotal' => $existingCartItem->hargaProduk * $existingCartItem->jumlah]);
+            }
         } else {
             Cart::create([
                 'namaProduk' => $produk->namaProduk,
@@ -65,17 +74,20 @@ class CartController extends Controller
         return redirect()->route('cart')->with('success', 'Product added to cart successfully.');
     }
 
-    public function addIncrement(String $idCart)
+    public function addIncrement(String $idCart, int $stock)
     {
         $cart = Cart::find($idCart);
-        
-        $cart->increment('jumlah');
 
-        $cart->update(['subtotal' => $cart->hargaProduk * $cart->jumlah]);
+        if ($cart->jumlah < $stock) {
+            $cart->increment('jumlah');
+    
+            $cart->update(['subtotal' => $cart->hargaProduk * $cart->jumlah]);
+    
+            $totalPrice = Cart::where('idPengguna', $cart->idPengguna)->sum('subtotal');
+    
+            $cart->update(['totalPrice' => $totalPrice]);
 
-        $totalPrice = Cart::where('idPengguna', $cart->idPengguna)->sum('subtotal');
-
-        $cart->update(['totalPrice' => $totalPrice]);
+        }
 
         return redirect()->route('cart');
     }

@@ -51,7 +51,7 @@
 
             if (this.classList.contains('btn-minus') && jumlahSekarang > 1) {
                 jumlahSekarang--;
-            } else if (this.classList.contains('btn-plus')) {
+            } else if (this.classList.contains('btn-plus'))) {
                 jumlahSekarang++;
             }
 
@@ -111,41 +111,41 @@
                     </tr>
                 </thead>
                 <tbody class="align-middle">
-                    @foreach ($carts as $cart)
+                    @for ($i = 0; $i < count($carts); $i++)
                     <tr>
-                        <td>{{ $cart->namaProduk }}</td>
-                        <td><img src="{{ asset('storage/images/' . $cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
-                        <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
+                        <td>{{ $carts[$i]->namaProduk }}</td>
+                        <td><img src="{{ asset('storage/images/' . $carts[$i]->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
+                        <td>Rp {{ number_format($carts[$i]->hargaProduk, 2) }}</td>
                         
                         <td>
-                            <form style="margin-top: 20px" action="{{ route('cart.sub', ['idCart' => $cart->idCart]) }}" method="post">
+                            <form style="margin-top: 20px" action="{{ route('cart.sub', ['idCart' => $carts[$i]->idCart]) }}" method="post">
                                 @csrf
                                 <button class="btn btn-danger btn-sm btn-minus" type="submit"><i class="fas fa-minus"></i></button>
                             </form>
                         </td>
                         
                         <td class="text-left" style="padding-left: 20px">
-                            <span class="mx-2 quantity">{{ $cart->jumlah }}</span>
+                            <span class="mx-2 quantity">{{ $carts[$i]->jumlah }}</span>
                             </td>
                             
                             <td >
-                                <form style="margin-top: 20px" action="{{ route('cart.add', ['idCart' => $cart->idCart]) }}" method="post">
+                                <form style="margin-top: 20px" action="{{ route('cart.add', ['idCart' => $carts[$i]->idCart, 'stock' => $produks[$i]->stock]) }}" method="post">
                                     @csrf
                                     <button class="btn btn-success btn-sm btn-plus" ><i class="fas fa-plus"></i></button>
                                 </form>
                             </td>
                             
-                            <td class="subtotal" data-price="{{ $cart->hargaProduk }}">Rp {{ number_format($cart->subtotal, 2) }}</td>
+                            <td class="subtotal" data-price="{{ $carts[$i]->hargaProduk }}">Rp {{ number_format($carts[$i]->subtotal, 2) }}</td>
                             
                             <td>
-                                <form style="margin-top: 20px; margin-left: 10px" action="{{ route('cart.destroy', ['cart' => $cart->idCart]) }}" method="POST">
+                                <form style="margin-top: 20px; margin-left: 10px" action="{{ route('cart.destroy', ['cart' => $carts[$i]->idCart]) }}" method="POST">
                                     @method('DELETE')
                                     @csrf
                                     <button type="submit" class="fa-solid fa-trash-can"></button>
                                 </form>
                             </td>
                         </tr>
-                        @endforeach
+                        @endfor
                     </tbody>
                 </table>
                 @if (count($carts) == 0)

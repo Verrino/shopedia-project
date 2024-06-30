@@ -6,6 +6,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\TyController;
+use App\Http\Controllers\HistoryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -80,7 +81,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
 
-    Route::post('/cart/increment/{idCart}', [CartController::class, 'addIncrement'])->name('cart.add');
+    Route::post('/cart/increment/{idCart}/{stock}', [CartController::class, 'addIncrement'])->name('cart.add');
 
     Route::post('/cart/decrement/{idCart}', [CartController::class, 'addDecrement'])->name('cart.sub');
 
@@ -96,6 +97,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/checkout/proses', [CheckoutController::class, 'proses'])->name('proses-checkout');
 
-    
+    Route::get('/history', [HistoryController::class, 'index'])->name('history');
 });
 
