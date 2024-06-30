@@ -5,6 +5,7 @@ use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\TyController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,11 +42,18 @@ Route::get('/home', function () {
     return view('home');
 })->name('home');
 
+Route::get('/ty', function () {
+    return view('ty');
+})->name('ty');
+
 Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
+
 
 Route::get('/produk/{idProduk}', [ProdukController::class, 'show'])->name('detailproduk');
 
 Route::post('/produk', [ProdukController::class, 'index'])->name('search');
+
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -87,5 +95,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 
     Route::post('/checkout/proses', [CheckoutController::class, 'proses'])->name('proses-checkout');
+
+    
 });
 
