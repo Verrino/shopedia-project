@@ -17,6 +17,9 @@
         margin: 20px;
         border-radius: 16px;
         padding: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
       }
 
       .navbar-brand {
@@ -87,7 +90,6 @@
 <body>
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
     <a href="{{route('home')}}"><img style="margin-right: 10px" src="https://cdn.discordapp.com/attachments/1022867386057101423/1120368429887660154/Logo.png" alt="" width="30px"></a>
     <a  class="navbar-brand me-auto" href="{{route('home')}}"> Shopedia</a>
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
@@ -145,7 +147,6 @@
       </li>
     </ul>
     @endif
-  </div>
   </nav>
   <!-- End Navbar -->
 

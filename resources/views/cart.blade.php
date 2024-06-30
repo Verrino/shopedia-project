@@ -1,6 +1,7 @@
 @extends('layout.layout_cart')
 @section('title', 'Detail Produk')
 <style>
+
     .form-control {
         width: 350px;
     }
@@ -111,20 +112,20 @@
                 </thead>
                 <tbody class="align-middle">
                     @foreach ($carts as $cart)
-                        <tr>
-                            <td>{{ $cart->namaProduk }}</td>
-                            <td><img src="{{ asset('storage/images/' . $cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
-                            <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
-
-                            <td>
-                                <form style="margin-top: 20px" action="{{ route('cart.sub', ['idCart' => $cart->idCart]) }}" method="post">
-                                    @csrf
-                                    <button class="btn btn-danger btn-sm btn-minus" type="submit"><i class="fas fa-minus"></i></button>
-                                </form>
-                            </td>
-                            
-                            <td class="text-left" style="padding-left: 20px">
-                                <span class="mx-2 quantity">{{ $cart->jumlah }}</span>
+                    <tr>
+                        <td>{{ $cart->namaProduk }}</td>
+                        <td><img src="{{ asset('storage/images/' . $cart->gambar) }}" alt="Gambar Produk" style="width: 100px;"></td>
+                        <td>Rp {{ number_format($cart->hargaProduk, 2) }}</td>
+                        
+                        <td>
+                            <form style="margin-top: 20px" action="{{ route('cart.sub', ['idCart' => $cart->idCart]) }}" method="post">
+                                @csrf
+                                <button class="btn btn-danger btn-sm btn-minus" type="submit"><i class="fas fa-minus"></i></button>
+                            </form>
+                        </td>
+                        
+                        <td class="text-left" style="padding-left: 20px">
+                            <span class="mx-2 quantity">{{ $cart->jumlah }}</span>
                             </td>
                             
                             <td >
@@ -133,7 +134,7 @@
                                     <button class="btn btn-success btn-sm btn-plus" ><i class="fas fa-plus"></i></button>
                                 </form>
                             </td>
-
+                            
                             <td class="subtotal" data-price="{{ $cart->hargaProduk }}">Rp {{ number_format($cart->subtotal, 2) }}</td>
                             
                             <td>
@@ -144,20 +145,24 @@
                                 </form>
                             </td>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+                        @endforeach
+                    </tbody>
+                </table>
+                @if (count($carts) == 0)
+                    <h1>Keranjang Belanja kosong</h1>
+                @endif
+            </div>
     </div>
 </div>
 
+    
 <form action="{{route('checkout')}}" method="POST">
-@csrf
-<div class="row">
-    <div class="column">
-        <table class="table">
-            <thead>
-                <tr>
+    @csrf
+    <div class="row">
+        <div class="column">
+            <table class="table">
+                <thead>
+                    <tr>
                     <th scope="col" colspan="2">Kurir</th>
                     <td>
                         <select class="form-select" name="idKurir" id="idKurir"  style="width: 50vh; height: 4vh;" >
@@ -174,7 +179,7 @@
 <div class="row">
     <div class="column">
         <table class="table">
-          
+            
             <tbody>
                 <tr>
                     <td class="fw-bold">Total Harga</td>

@@ -8,8 +8,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        padding-top: 130px;
-        padding-bottom: 70px;
+        height: 100%;
     }
 
     .checkout {
@@ -95,27 +94,44 @@
                         <td colspan="3">
                             <br>
                             <div class="checkout-button">
-                                <form action="{{ route('proses-checkout') }}" method="post">
-                                    @csrf
-                                    @php
-                                        $idCarts = '';
-                                        $index = 0;
-                                    @endphp
-                                    @foreach ($carts as $cart)
-                                        @php
-                                            $index++;
-                                            if ($index == $carts->count()) {
-                                                $idCarts = $idCarts . $cart->idCart;
-                                            }
-                                            else {
-                                                $idCarts = $idCarts . $cart->idCart . ',';
-                                            }
-                                        @endphp
-                                    @endforeach
-                                    <input type="text" name="idCarts" id="idCarts" value="{{ $idCarts }}" hidden>
-                                    <input type="text" name="idKurir" id="idKurir" value="{{ $idKurir }}" hidden>
-                                    <button class="btn btn-dark btn-sm" type="submit">Pay</button>
-                                </form>
+                                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#paymentModal">Pay</button>
+                            </div>
+                            <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="payModalLabel">Payment</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <form action="{{ route('proses-checkout') }}" method="post">
+                                            @csrf
+                                            @php
+                                                $idCarts = '';
+                                                $index = 0;
+                                            @endphp
+                                            @foreach ($carts as $cart)
+                                                @php
+                                                    $index++;
+                                                    if ($index == $carts->count()) {
+                                                        $idCarts = $idCarts . $cart->idCart;
+                                                    }
+                                                    else {
+                                                        $idCarts = $idCarts . $cart->idCart . ',';
+                                                    }
+                                                @endphp
+                                            @endforeach
+                                            <input type="text" name="idCarts" id="idCarts" value="{{ $idCarts }}" hidden>
+                                            <input type="text" name="idKurir" id="idKurir" value="{{ $idKurir }}" hidden>
+                                            <div class="modal-body">
+                                                <h3>Transfer Virtual Account: 8{{ str_pad(Auth::user()->noTelepon, 15, '0', STR_PAD_LEFT) }}</h3>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn btn-primary">Pay</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
                             </div>
                         </td>
                     </tr>

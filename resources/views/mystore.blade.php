@@ -21,6 +21,24 @@
             </div>
         </div>
         <div class="row">
+            @php
+                $productCount = 0;
+            @endphp
+
+            @foreach ($products as $product)
+                @if ($product->idPengguna == Auth::user()->idPengguna)
+                    @php
+                        $productCount++;
+                    @endphp
+                @endif
+            @endforeach
+
+            @if ($productCount == 0)
+                <center>
+                    <h2>Belum ada produk yang dijual</h2>
+                </center>
+            @endif
+
             @foreach ($products as $product)
                 @if ($product->idPengguna == Auth::user()->idPengguna)
                     <div class="col-10 col-sm-6 col-md-4 col-lg-3">

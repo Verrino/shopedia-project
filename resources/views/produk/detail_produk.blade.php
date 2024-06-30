@@ -1,5 +1,16 @@
 @extends('layout.master')
 @section('title', $penjual->namaPengguna . " - " . $produk->namaProduk)
+
+<style>
+  .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+  }
+</style>
+
 @section('content')
 
 
@@ -39,7 +50,7 @@
           <div class="card-body">
             <div class="row">
               <div class="col-md-12 text-left">
-                <h4 class="card-title" ><strong>Toko </strong>{{ $penjual->namaPengguna }}</h4>
+                <h4 class="card-title" >{{ $penjual->namaPengguna }}</h4>
                 <p class="card-text" >
                 <strong>Aktif dari:</strong> {{ $penjual->updated_at->format('d M Y') }}
                   <br>

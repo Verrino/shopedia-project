@@ -36,6 +36,7 @@ class AuthController extends Controller
             'namaPengguna' => 'required',
             'alamatPengguna' => 'required',
             'jenisKelamin' => 'required',
+            'noTelepon' => 'required'
         ]);
 
         if ($request->password != $request->confirmPassword) {
